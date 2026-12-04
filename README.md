@@ -68,7 +68,8 @@ engine).
   example project runs on a recording: `python examples/01_first_depth_map/first_depth_map.py session.mkv`.
 - Python 3.10 or newer.
 - Windows 10+ (x64), Linux (x86_64 or ARM64, glibc 2.28+) or macOS 15+ on
-  Apple Silicon (no Intel Macs). The SDK itself also runs on Windows 11 ARM64, but these
+  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.3.0.
+  Jetson: later. The SDK itself also runs on Windows 11 ARM64, but these
   example projects have not been tried there: `requirements.txt` asks for
   `opencv-python` (the examples draw their windows with it), and PyPI has no
   wheel of it for that platform.
@@ -109,7 +110,8 @@ Example project 5 needs MediaPipe, which has to be installed separately — see
 
 [`.github/workflows/examples.yml`](.github/workflows/examples.yml) runs every
 example of every language on the sample recording against one SDK version, on
-Linux, Windows and macOS (`gh workflow run examples.yml -f version=0.3.0`).
+Linux, Windows and macOS (macOS: preview, not fully verified in 0.3.0;
+`gh workflow run examples.yml -f version=0.3.0`).
 `ci/run_all.sh python | native PREFIX | csharp VERSION` does the same on your
 machine.
 
