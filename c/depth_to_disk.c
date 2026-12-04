@@ -247,5 +247,6 @@ done:
   depz_inference_release(inf);
   depz_source_release(src);
   depz_context_release(ctx);
+  fflush(stdout); /* the last line reaches a pipe before the process ends */
   return rc;
 }

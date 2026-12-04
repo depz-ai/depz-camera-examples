@@ -99,5 +99,6 @@ int main(int argc, char **argv) {
     std::fprintf(stderr, "failed: %s (%s)\n", depz::code_name(e.code()), e.what());
   }
   std::printf("%d file(s) written\n", written);
+  std::fflush(stdout);  // the last line reaches a pipe before the process ends
   return written > 0 ? 0 : 1;
 }
