@@ -3,7 +3,7 @@
 #   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.3.0-<platform>
 #   cmake --build build
 #   ctest --test-dir build        # every example on the sample recording
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.21)  # $<TARGET_RUNTIME_DLLS> (Windows)
 project(depz_examples LANGUAGES C CXX)
 find_package(depz REQUIRED CONFIG)
 message(STATUS "DEPZ SDK ${depz_VERSION}: ${depz_DIR}")

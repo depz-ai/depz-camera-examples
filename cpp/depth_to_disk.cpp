@@ -43,7 +43,7 @@ int main(int argc, char **argv) {
   }
   {
     std::error_code ec;
-    std::filesystem::create_directories(args.positional, ec);
+    std::filesystem::create_directories(std::filesystem::u8path(args.positional), ec);  // UTF-8, as the SDK
     if (ec) {
       std::fprintf(stderr, "cannot create %s: %s\n", args.positional.c_str(), ec.message().c_str());
       return 1;

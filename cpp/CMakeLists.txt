@@ -4,7 +4,7 @@
 #   cmake --build build
 #
 # The programs are named <example>_cpp, beside the C ones of ../c.
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.21)  # $<TARGET_RUNTIME_DLLS> (Windows)
 project(depz_examples_cpp LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

@@ -5,7 +5,7 @@
 #   cmake --build build
 #
 # (this file is c/CMakeLists.txt; the top-level CMakeLists.txt builds C and C++ together)
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.21)  # $<TARGET_RUNTIME_DLLS> (Windows)
 project(depz_examples_c LANGUAGES C)
 set(CMAKE_C_STANDARD 99)
 
