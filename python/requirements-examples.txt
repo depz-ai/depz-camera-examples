@@ -1,0 +1,3 @@
+# What the examples use besides the SDK.
+numpy
+opencv-python   # the window examples (examples/0N_*)

@@ -7,15 +7,18 @@ plan of the room with a one-metre grid, so you can see the zone from above.
 Click two points on the floor to set the zone corners.
 Keys: c = clear the zone, s = screenshot, q or Esc = quit.
 """
+import sys
 import time
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-from depz_camera_sdk import DepthPipeline
+from depz_camera_sdk import (CameraSource, MkvSource, Pipeline, PipelineConfig,
+                             Stream, find_camera)
+from depz_camera_sdk_depth import DepthStage
+from depz_camera_sdk_inference import build_inference
 
-MODEL = ("lite-any-stereo", "v2-s-640x384")
 TRIES, SAMPLE, TOL = 600, 4000, 0.02
 MAX_TILT, MIN_DROP = 60, 0.30    # guards that keep walls and tables out
 INTRUDER_H = 0.08                # taller than this above the floor = an intruder
@@ -198,6 +201,54 @@ def compose(pkt, plane, lumps, zone, marks, alarm, msg, proj, clicks) -> np.ndar
     return canvas
 
 
+def canvas_projection(cloud: np.ndarray) -> "np.ndarray | None":
+    """The 3x4 projection of the frame's pixel grid, fitted from the point
+    cloud: every pixel's (X, Y, Z) projects back onto that pixel,
+    u = fx*X/Z + cx and v = fy*Y/Z + cy. None until the cloud has points.
+
+    A stand-in: SDK 0.3.0 has no public intrinsics of the delivered frame (the
+    calibration's canvas matrix is internal and includes the model's padding).
+    Replace it with the SDK's own once it has one."""
+    h, w = cloud.shape[:2]
+    v, u = np.mgrid[0:h, 0:w]
+    ok = np.isfinite(cloud).all(axis=2) & (cloud[..., 2] > 0)
+    if ok.sum() < 100:
+        return None
+    z = cloud[..., 2][ok]
+    fx, cx = np.polyfit(cloud[..., 0][ok] / z, u[ok], 1)
+    fy, cy = np.polyfit(cloud[..., 1][ok] / z, v[ok], 1)
+    return np.array([[fx, 0.0, cx, 0.0], [0.0, fy, cy, 0.0], [0.0, 0.0, 1.0, 0.0]])
+
+def device_model() -> tuple[str, str]:
+    """The depth model for this device class (0.3.0 has no default model: every
+    depth stage names one). Lite Any Stereo V2: M 640x384 (lite-any-stereo-m) on
+    the strong Rockchip NPUs (RK3588 / RK3582 / RK3576), S 480x288 on the weak ones (RK3568 / RK3566 /
+    RK3562), S 320x192 on a Raspberry Pi, S 640x384 on a PC."""
+    try:
+        soc = Path("/proc/device-tree/compatible").read_bytes().decode("ascii", "replace").lower()
+    except OSError:
+        soc = ""
+    if any(s in soc for s in ("rk3588", "rk3582", "rk3576")):
+        return "lite-any-stereo-m", "v2-m-640x384"
+    if any(s in soc for s in ("rk3568", "rk3566", "rk3562")):
+        return "lite-any-stereo", "v2-s-480x288"
+    if "raspberrypi" in soc:
+        return "lite-any-stereo", "v2-s-320x192"
+    return "lite-any-stereo", "v2-s-640x384"
+
+
+def open_pipeline(model=None, cloud=False) -> Pipeline:
+    """The depth pipeline of this example: the first usable camera, or a
+    recording named on the command line (``python virtual_fence.py session.mkv``)."""
+    if len(sys.argv) > 1:
+        source = MkvSource(sys.argv[1])
+    else:
+        source = CameraSource(find_camera())
+    streams = {Stream.RECTIFIED, Stream.DEPTH} | ({Stream.CLOUD} if cloud else set())
+    return Pipeline(source, [DepthStage(build_inference(*(model or device_model())))],
+                    PipelineConfig(streams=streams))
+
+
 def main() -> None:
     clicks, zone, frame_no = [], None, 0
 
@@ -205,9 +256,9 @@ def main() -> None:
         if event == cv2.EVENT_LBUTTONDOWN:
             clicks.append((x // SCALE, y // SCALE))
 
-    pipe = DepthPipeline(enable_rectified=True, enable_cloud=True, inference=MODEL)
+    pipe = open_pipeline(cloud=True)
     pipe.start()
-    proj = np.asarray(pipe.active_calibration.P_left_canvas, dtype=np.float64)
+    proj = None                      # the canvas projection, from the first cloud
     cv2.namedWindow("virtual_fence")
     cv2.setMouseCallback("virtual_fence", on_mouse)
     try:
@@ -219,6 +270,8 @@ def main() -> None:
                 break
             frame_no += 1
             cloud, (h, w) = pkt.point_cloud, pkt.depth.shape
+            if proj is None:
+                proj = canvas_projection(cloud)
             valid = (np.isfinite(cloud).all(axis=2) & (cloud[:, :, 2] > 0)
                      & solid(pkt.depth))
             pts = cloud[valid]

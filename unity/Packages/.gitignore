@@ -1,0 +1,2 @@
+# the package tarball of the SDK release goes here, beside manifest.json
+*.tgz

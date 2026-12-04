@@ -8,3 +8,5 @@ captures/
 # Working notes for the maintainer — kept local, not part of the published examples
 CLAUDE.md
 PLAN.md
+!data/sample_stereo.mkv
+out/

@@ -7,15 +7,18 @@ works against a bookshelf, a kitchen, or a moving street.
 Keys: [ and ] move the cut nearer/further, b = background (blur / black /
 white), m = show the raw mask, s = screenshot, q or Esc = quit.
 """
+import sys
 import time
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-from depz_camera_sdk import DepthPipeline
+from depz_camera_sdk import (CameraSource, MkvSource, Pipeline, PipelineConfig,
+                             Stream, find_camera)
+from depz_camera_sdk_depth import DepthStage
+from depz_camera_sdk_inference import build_inference
 
-MODEL = ("lightstereo", "s-sceneflow-opt-256x512")  # fast; keying wants frames, not millimetres
 CUT_M = 1.60           # start here; [ and ] move it
 STEP_M = 0.10
 EDGE_JUMP = 0.10       # depth step (m) that marks an invented edge pixel
@@ -66,9 +69,38 @@ def compose(pkt, cut: float, mode: int, show_mask: bool) -> np.ndarray:
                         0.85, colour, thick, cv2.LINE_AA)
     return canvas
 
+def device_model() -> tuple[str, str]:
+    """The depth model for this device class (0.3.0 has no default model: every
+    depth stage names one). Lite Any Stereo V2: M 640x384 (lite-any-stereo-m) on
+    the strong Rockchip NPUs (RK3588 / RK3582 / RK3576), S 480x288 on the weak ones (RK3568 / RK3566 /
+    RK3562), S 320x192 on a Raspberry Pi, S 640x384 on a PC."""
+    try:
+        soc = Path("/proc/device-tree/compatible").read_bytes().decode("ascii", "replace").lower()
+    except OSError:
+        soc = ""
+    if any(s in soc for s in ("rk3588", "rk3582", "rk3576")):
+        return "lite-any-stereo-m", "v2-m-640x384"
+    if any(s in soc for s in ("rk3568", "rk3566", "rk3562")):
+        return "lite-any-stereo", "v2-s-480x288"
+    if "raspberrypi" in soc:
+        return "lite-any-stereo", "v2-s-320x192"
+    return "lite-any-stereo", "v2-s-640x384"
+
+
+def open_pipeline(model=None, cloud=False) -> Pipeline:
+    """The depth pipeline of this example: the first usable camera, or a
+    recording named on the command line (``python depth_keying.py session.mkv``)."""
+    if len(sys.argv) > 1:
+        source = MkvSource(sys.argv[1])
+    else:
+        source = CameraSource(find_camera())
+    streams = {Stream.RECTIFIED, Stream.DEPTH} | ({Stream.CLOUD} if cloud else set())
+    return Pipeline(source, [DepthStage(build_inference(*(model or device_model())))],
+                    PipelineConfig(streams=streams))
+
 
 def main() -> None:
-    pipe = DepthPipeline(enable_rectified=True, inference=MODEL)
+    pipe = open_pipeline()
     pipe.start()
     cv2.namedWindow("depth_keying")
     cut, mode, show_mask = CUT_M, 0, False

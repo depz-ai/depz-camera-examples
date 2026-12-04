@@ -5,6 +5,7 @@ centimetres. Every pixel of the point cloud carries X, Y, Z in metres, so the
 answer is Pythagoras in three dimensions — no trigonometry of your own.
 Keys: c = clear the pair, s = save a screenshot, q or Esc = quit.
 """
+import sys
 import time
 from collections import deque
 from pathlib import Path
@@ -12,12 +13,14 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from depz_camera_sdk import DepthPipeline
+from depz_camera_sdk import (CameraSource, MkvSource, Pipeline, PipelineConfig,
+                             Stream, find_camera)
+from depz_camera_sdk_depth import DepthStage
+from depz_camera_sdk_inference import build_inference
 
 # The small lightstereo model is faster but jumpier: on a 25 cm target
 # its reading wobbles by ~4 cm from frame to frame, this one by ~0.3 cm. A ruler needs
 # the steady one, and pays 6 -> 2.5 fps for it. See the README.
-MODEL = ("lite-any-stereo", "v2-s-640x384")
 MIN_M, MAX_M = 0.3, 6.0   # depth colouring range in metres
 SMOOTH_N = 3              # frames to median each picked point over (~1.4 s)
 
@@ -79,11 +82,39 @@ def compose(pkt) -> np.ndarray:
                     colour, thick, cv2.LINE_AA)
     return canvas
 
+def device_model() -> tuple[str, str]:
+    """The depth model for this device class (0.3.0 has no default model: every
+    depth stage names one). Lite Any Stereo V2: M 640x384 (lite-any-stereo-m) on
+    the strong Rockchip NPUs (RK3588 / RK3582 / RK3576), S 480x288 on the weak ones (RK3568 / RK3566 /
+    RK3562), S 320x192 on a Raspberry Pi, S 640x384 on a PC."""
+    try:
+        soc = Path("/proc/device-tree/compatible").read_bytes().decode("ascii", "replace").lower()
+    except OSError:
+        soc = ""
+    if any(s in soc for s in ("rk3588", "rk3582", "rk3576")):
+        return "lite-any-stereo-m", "v2-m-640x384"
+    if any(s in soc for s in ("rk3568", "rk3566", "rk3562")):
+        return "lite-any-stereo", "v2-s-480x288"
+    if "raspberrypi" in soc:
+        return "lite-any-stereo", "v2-s-320x192"
+    return "lite-any-stereo", "v2-s-640x384"
+
+
+def open_pipeline(model=None, cloud=False) -> Pipeline:
+    """The depth pipeline of this example: the first usable camera, or a
+    recording named on the command line (``python virtual_ruler.py session.mkv``)."""
+    if len(sys.argv) > 1:
+        source = MkvSource(sys.argv[1])
+    else:
+        source = CameraSource(find_camera())
+    streams = {Stream.RECTIFIED, Stream.DEPTH} | ({Stream.CLOUD} if cloud else set())
+    return Pipeline(source, [DepthStage(build_inference(*(model or device_model())))],
+                    PipelineConfig(streams=streams))
+
 
 def main() -> None:
     print("Starting the pipeline (the first run downloads a ~21 MB model)...")
-    pipe = DepthPipeline(enable_rectified=True, enable_cloud=True,
-                         inference=MODEL)
+    pipe = open_pipeline(cloud=True)
     pipe.start()
     first = pipe.get(timeout=20.0)          # the model warms up on frame one
     if first is None:

@@ -6,6 +6,7 @@ The height of the fingertip is printed in millimetres, so you can check it
 against anything you can measure. Keys: c = calibrate (finger resting on the
 table), r = reset the counter, s = screenshot, q or Esc = quit.
 """
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -15,9 +16,11 @@ import numpy as np
 import mediapipe as mp
 from mediapipe.tasks.python import vision
 
-from depz_camera_sdk import DepthPipeline
+from depz_camera_sdk import (CameraSource, MkvSource, Pipeline, PipelineConfig,
+                             Stream, find_camera)
+from depz_camera_sdk_depth import DepthStage
+from depz_camera_sdk_inference import build_inference
 
-MODEL = ("lite-any-stereo", "v2-s-480x288")   # 3.5 fps, 1 mm of noise up close
 HAND_TASK = Path.home() / ".cache" / "depz-examples" / "hand_landmarker.task"
 HAND_URL = ("https://storage.googleapis.com/mediapipe-models/hand_landmarker"
             "/hand_landmarker/float16/latest/hand_landmarker.task")
@@ -112,6 +115,35 @@ def compose(pkt, plane, px, mm, touching: bool, taps: int) -> np.ndarray:
                         cv2.LINE_AA)
     return canvas
 
+def device_model() -> tuple[str, str]:
+    """The depth model for this device class (0.3.0 has no default model: every
+    depth stage names one). Lite Any Stereo V2: M 640x384 (lite-any-stereo-m) on
+    the strong Rockchip NPUs (RK3588 / RK3582 / RK3576), S 480x288 on the weak ones (RK3568 / RK3566 /
+    RK3562), S 320x192 on a Raspberry Pi, S 640x384 on a PC."""
+    try:
+        soc = Path("/proc/device-tree/compatible").read_bytes().decode("ascii", "replace").lower()
+    except OSError:
+        soc = ""
+    if any(s in soc for s in ("rk3588", "rk3582", "rk3576")):
+        return "lite-any-stereo-m", "v2-m-640x384"
+    if any(s in soc for s in ("rk3568", "rk3566", "rk3562")):
+        return "lite-any-stereo", "v2-s-480x288"
+    if "raspberrypi" in soc:
+        return "lite-any-stereo", "v2-s-320x192"
+    return "lite-any-stereo", "v2-s-640x384"
+
+
+def open_pipeline(model=None, cloud=False) -> Pipeline:
+    """The depth pipeline of this example: the first usable camera, or a
+    recording named on the command line (``python touch_table.py session.mkv``)."""
+    if len(sys.argv) > 1:
+        source = MkvSource(sys.argv[1])
+    else:
+        source = CameraSource(find_camera())
+    streams = {Stream.RECTIFIED, Stream.DEPTH} | ({Stream.CLOUD} if cloud else set())
+    return Pipeline(source, [DepthStage(build_inference(*(model or device_model())))],
+                    PipelineConfig(streams=streams))
+
 
 def main() -> None:
     if not HAND_TASK.exists():          # 7.8 MB, fetched once, like the SDK does
@@ -121,7 +153,7 @@ def main() -> None:
     detector = vision.HandLandmarker.create_from_options(vision.HandLandmarkerOptions(
         base_options=mp.tasks.BaseOptions(model_asset_path=str(HAND_TASK)),
         running_mode=vision.RunningMode.VIDEO, num_hands=1))
-    pipe = DepthPipeline(enable_rectified=True, enable_cloud=True, inference=MODEL)
+    pipe = open_pipeline(cloud=True)
     pipe.start()
     cv2.namedWindow("touch_table")
     base, taps, was_down, frame_no, plane = 0.0, 0, False, 0, None

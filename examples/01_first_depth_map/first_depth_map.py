@@ -4,6 +4,7 @@ Opens the first connected DEPZ camera, shows the rectified left eye next to
 a colorized depth map, and prints the distance (in metres) under the mouse
 cursor. Keys: s = save a screenshot, q or Esc = quit.
 """
+import sys
 import time
 from collections import deque
 from pathlib import Path
@@ -11,7 +12,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from depz_camera_sdk import DepthPipeline
+from depz_camera_sdk import (CameraSource, MkvSource, Pipeline, PipelineConfig,
+                             Stream, find_camera)
+from depz_camera_sdk_depth import DepthStage
+from depz_camera_sdk_inference import build_inference
 
 MIN_M, MAX_M = 0.3, 6.0  # display range in metres — tweak for your scene
 SCALE = 1                # on-screen upscale of the (model-sized) frames
@@ -70,6 +74,35 @@ def compose(pkt, cursor: tuple[int, int] | None) -> np.ndarray:
                         colour, thick, cv2.LINE_AA)
     return canvas
 
+def device_model() -> tuple[str, str]:
+    """The depth model for this device class (0.3.0 has no default model: every
+    depth stage names one). Lite Any Stereo V2: M 640x384 (lite-any-stereo-m) on
+    the strong Rockchip NPUs (RK3588 / RK3582 / RK3576), S 480x288 on the weak ones (RK3568 / RK3566 /
+    RK3562), S 320x192 on a Raspberry Pi, S 640x384 on a PC."""
+    try:
+        soc = Path("/proc/device-tree/compatible").read_bytes().decode("ascii", "replace").lower()
+    except OSError:
+        soc = ""
+    if any(s in soc for s in ("rk3588", "rk3582", "rk3576")):
+        return "lite-any-stereo-m", "v2-m-640x384"
+    if any(s in soc for s in ("rk3568", "rk3566", "rk3562")):
+        return "lite-any-stereo", "v2-s-480x288"
+    if "raspberrypi" in soc:
+        return "lite-any-stereo", "v2-s-320x192"
+    return "lite-any-stereo", "v2-s-640x384"
+
+
+def open_pipeline(model=None, cloud=False) -> Pipeline:
+    """The depth pipeline of this example: the first usable camera, or a
+    recording named on the command line (``python first_depth_map.py session.mkv``)."""
+    if len(sys.argv) > 1:
+        source = MkvSource(sys.argv[1])
+    else:
+        source = CameraSource(find_camera())
+    streams = {Stream.RECTIFIED, Stream.DEPTH} | ({Stream.CLOUD} if cloud else set())
+    return Pipeline(source, [DepthStage(build_inference(*(model or device_model())))],
+                    PipelineConfig(streams=streams))
+
 
 def main() -> None:
     cursor = None
@@ -79,8 +112,8 @@ def main() -> None:
         cursor = (x, y)
 
     print("Starting the pipeline (the first run downloads a ~24 MB model)...")
-    # No inference= argument: the SDK's default model, lite-any-stereo.
-    pipe = DepthPipeline(enable_rectified=True)
+    # The SDK has no default model: open_pipeline names the one for this device class.
+    pipe = open_pipeline()
     pipe.start()
     cv2.namedWindow("first_depth_map")
     cv2.setMouseCallback("first_depth_map", on_mouse)

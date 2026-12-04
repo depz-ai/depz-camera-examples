@@ -1,0 +1,17 @@
+<Project>
+  <!-- Every example: .NET 8, the Depz.Camera.Sdk package of the version given
+       (dotnet build -p:DepzSdkVersion=0.3.0), the sample recording beside the program. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DepzSdkVersion Condition="'$(DepzSdkVersion)' == ''">0.3.0</DepzSdkVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Depz.Camera.Sdk" Version="$(DepzSdkVersion)" />
+    <None Include="$(MSBuildThisFileDirectory)../data/sample_stereo.mkv" Link="sample_stereo.mkv"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

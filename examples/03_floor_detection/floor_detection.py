@@ -5,6 +5,7 @@ standing on it red, and prints how high the camera is above that floor.
 Move the mouse to read the height of any point above the floor.
 Keys: s = save a screenshot, q or Esc = quit.
 """
+import sys
 import time
 from collections import deque
 from pathlib import Path
@@ -12,13 +13,15 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from depz_camera_sdk import DepthPipeline
+from depz_camera_sdk import (CameraSource, MkvSource, Pipeline, PipelineConfig,
+                             Stream, find_camera)
+from depz_camera_sdk_depth import DepthStage
+from depz_camera_sdk_inference import build_inference
 
 # The small lightstereo model is faster but its floor plane wobbles by 24 mm from frame
 # to frame; this one wobbles by 8 mm and lands closer to the tape measure
 # (870 mm vs a taped 876). A height you can check with a ruler is the whole
 # point of this example project, so it pays 5 -> 2.3 fps for it. See the README.
-MODEL = ("lite-any-stereo", "v2-s-640x384")
 
 TRIES = 600        # random plane guesses per frame
 SAMPLE = 4000      # points drawn from the cloud for the search
@@ -99,6 +102,35 @@ def compose(pkt, plane, cursor: tuple[int, int] | None) -> np.ndarray:
                     colour, thick, cv2.LINE_AA)
     return canvas
 
+def device_model() -> tuple[str, str]:
+    """The depth model for this device class (0.3.0 has no default model: every
+    depth stage names one). Lite Any Stereo V2: M 640x384 (lite-any-stereo-m) on
+    the strong Rockchip NPUs (RK3588 / RK3582 / RK3576), S 480x288 on the weak ones (RK3568 / RK3566 /
+    RK3562), S 320x192 on a Raspberry Pi, S 640x384 on a PC."""
+    try:
+        soc = Path("/proc/device-tree/compatible").read_bytes().decode("ascii", "replace").lower()
+    except OSError:
+        soc = ""
+    if any(s in soc for s in ("rk3588", "rk3582", "rk3576")):
+        return "lite-any-stereo-m", "v2-m-640x384"
+    if any(s in soc for s in ("rk3568", "rk3566", "rk3562")):
+        return "lite-any-stereo", "v2-s-480x288"
+    if "raspberrypi" in soc:
+        return "lite-any-stereo", "v2-s-320x192"
+    return "lite-any-stereo", "v2-s-640x384"
+
+
+def open_pipeline(model=None, cloud=False) -> Pipeline:
+    """The depth pipeline of this example: the first usable camera, or a
+    recording named on the command line (``python floor_detection.py session.mkv``)."""
+    if len(sys.argv) > 1:
+        source = MkvSource(sys.argv[1])
+    else:
+        source = CameraSource(find_camera())
+    streams = {Stream.RECTIFIED, Stream.DEPTH} | ({Stream.CLOUD} if cloud else set())
+    return Pipeline(source, [DepthStage(build_inference(*(model or device_model())))],
+                    PipelineConfig(streams=streams))
+
 
 def main() -> None:
     cursor = None
@@ -108,8 +140,7 @@ def main() -> None:
         cursor = (x, y)
 
     print("Starting the pipeline (the first run downloads a ~21 MB model)...")
-    pipe = DepthPipeline(enable_rectified=True, enable_cloud=True,
-                         inference=MODEL)
+    pipe = open_pipeline(cloud=True)
     pipe.start()
     cv2.namedWindow("floor_detection")
     cv2.setMouseCallback("floor_detection", on_mouse)

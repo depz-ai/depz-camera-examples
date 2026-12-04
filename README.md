@@ -1,8 +1,9 @@
 # DEPZ Camera Examples — hands-on example projects for DEPZ stereo depth cameras
 
 Seven small, self-contained example projects for the [DEPZ](https://depz.ai)
-stereo depth cameras. Each one is a single Python file, runs in about ten
-minutes on a desk, and ends in a number you can check with a tape measure.
+stereo depth cameras, and [short SDK examples](#sdk-examples-030-python-c-c-c) in
+Python, C, C++ and C#. Each example project is a single Python file, runs in
+about ten minutes on a desk, and ends in a number you can check with a tape measure.
 
 Nothing here is a toy demo that only works in the video. Every example project was built
 against real hardware and then argued with a ruler, and the measured error —
@@ -30,16 +31,47 @@ to fit a standing person into a room-sized frame, and bone lengths are not
 something a tape measure can settle — so the example project could not keep the promise the
 rest of the series makes.
 
-## What you need
+## SDK examples (0.3.0): Python, C, C++, C#
+
+Short programs, one task each, the same task in every language. Each one runs
+without a camera on the sample recording in [`data/`](data/) (one second of a
+DEPZ Varius, 24 stereo frames), and on a live camera with `--camera` (or
+`--camera SERIAL`).
+
+| Example | What it does | Python | C | C++ | C# |
+|---|---|---|---|---|---|
+| list cameras | the attached cameras, their state and capture modes | [list_cameras.py](python/list_cameras.py) | [list_cameras.c](c/list_cameras.c) | [list_cameras.cpp](cpp/list_cameras.cpp) | [ListCameras](csharp/ListCameras/Program.cs) |
+| open + frames | a pipeline without stages: rectified frames, their numbers and exposure times | [open_frames.py](python/open_frames.py) | [open_frames.c](c/open_frames.c) | [open_frames.cpp](cpp/open_frames.cpp) | [OpenFrames](csharp/OpenFrames/Program.cs) |
+| depth to disk | the depth stage; every frame's depth as a PFM file | [depth_to_disk.py](python/depth_to_disk.py) | [depth_to_disk.c](c/depth_to_disk.c) | [depth_to_disk.cpp](cpp/depth_to_disk.cpp) | [DepthToDisk](csharp/DepthToDisk/Program.cs) |
+| replay a recording | an .mkv as a source: who recorded it, every raw frame to the end | [replay_recording.py](python/replay_recording.py) | [replay_recording.c](c/replay_recording.c) | [replay_recording.cpp](cpp/replay_recording.cpp) | [ReplayRecording](csharp/ReplayRecording/Program.cs) |
+| record, then replay | record what the source delivers into a new .mkv, replay it | [record_replay.py](python/record_replay.py) | | | |
+| point cloud to PLY | one frame's point cloud, coloured, for MeshLab / CloudCompare / Open3D | [point_cloud_ply.py](python/point_cloud_ply.py) | | | |
+| read the calibration | lens model, eye size, baseline, focal length; the calibration JSON | [calibration_read.py](python/calibration_read.py) | | | |
+| auto-recalibration | how well the eyes line up, and the correction in force | [recalibration_status.py](python/recalibration_status.py) | | | |
+| models and engines | the model catalog and what this computer can run it on | [models_engines.py](python/models_engines.py) | | | |
+
+How to build and run them: [python/](python/), [c/](c/), [cpp/](cpp/),
+[csharp/](csharp/). [unity/](unity/) is a minimal Unity project with the SDK's
+Unity package and its sample scene (live depth into a texture). 
+
+Every depth stage names its model (0.3.0 has no default model): the one for
+the device class, Lite Any Stereo V2 (`lite-any-stereo`) `v2-s-640x384` on a PC,
+`lite-any-stereo-m` `v2-m-640x384` on RK3588 / RK3582 / RK3576, `v2-s-480x288` on RK3568 / RK3566 /
+RK3562, `v2-s-320x192` on a Raspberry Pi; it is downloaded on first use.
+`--model sgbm --variant 360x640` runs the classical matcher (no download, no
+engine).
+
+## What the example projects need
 
 - A DEPZ stereo depth camera, connected over USB. It is recognised
-  automatically, and its calibration is fetched from the cloud by serial number.
+  automatically, and its calibration is read from the camera. Without one, any
+  example project runs on a recording: `python examples/01_first_depth_map/first_depth_map.py session.mkv`.
 - Python 3.10 or newer.
-- Windows 10+ (x64), Linux (x86_64 or ARM64, glibc 2.28+) or macOS 14+ on
-  Apple Silicon. Intel Macs are not supported. The SDK itself also runs on
-  Windows 11 ARM64, but these examples have not been tried there:
-  `requirements.txt` asks for `opencv-python` (the examples draw their
-  windows with it), and PyPI has no wheel of it for that platform.
+- Windows 10+ (x64), Linux (x86_64 or ARM64, glibc 2.28+) or macOS 15+ on
+  Apple Silicon (no Intel Macs). The SDK itself also runs on Windows 11 ARM64, but these
+  example projects have not been tried there: `requirements.txt` asks for
+  `opencv-python` (the examples draw their windows with it), and PyPI has no
+  wheel of it for that platform.
 - A tape measure. This is not a joke — it is half of every example project.
 
 ## Install
@@ -72,6 +104,14 @@ Then run any example project directly:
 Example project 5 needs MediaPipe, which has to be installed separately — see
 [requirements.txt](requirements.txt) and the
 [example project's README](examples/05_touch_table/) for why.
+
+## Continuous integration
+
+[`.github/workflows/examples.yml`](.github/workflows/examples.yml) runs every
+example of every language on the sample recording against one SDK version, on
+Linux, Windows and macOS (`gh workflow run examples.yml -f version=0.3.0`).
+`ci/run_all.sh python | native PREFIX | csharp VERSION` does the same on your
+machine.
 
 ## Documentation
 

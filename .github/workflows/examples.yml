@@ -1,0 +1,208 @@
+name: Examples
+
+# Runs every example against one released (or pre-released) DEPZ camera SDK, on the
+# sample recording: no camera. Started by hand for a version, e.g. after the SDK's
+# release run:   gh workflow run examples.yml -f version=0.3.0rc1
+#
+#   Python   the wheels from PyPI (pip install depz-camera-sdk[cpu]==VERSION), or with
+#            from=github-release from the SDK's GitHub release (a pre-release not on PyPI)
+#   C, C++   the native archive of the SDK's GitHub release (depz-sdk-native-VERSION-PLATFORM)
+#   C#       Depz.Camera.Sdk from nuget.org, or the .nupkg of the SDK's GitHub release
+#   Unity    com.depz.camera-sdk-SEMVER.tgz of the SDK's GitHub release, in batchmode (GameCI);
+#            needs the Unity licence secrets. Without them the unity job is skipped (grey, a
+#            warning in the run summary), and with release=true the run fails instead:
+#            gh workflow run examples.yml -f version=0.3.0 -f from=github-release -f release=true
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "SDK version as tagged (0.3.0, 0.3.0rc1)"
+        required: true
+      from:
+        description: "pypi: wheels and package from PyPI / nuget.org; github-release: every artifact from the SDK's GitHub release"
+        type: choice
+        options: [pypi, github-release]
+        default: pypi
+      sdk_repo:
+        description: "the repository whose release holds the artifacts"
+        default: depz-ai/depz-camera-sdk
+      release:
+        description: "a release run: every part must run (no Unity licence secrets = a failure, not a skip)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  VERSION: ${{ inputs.version }}
+  TAG: v${{ inputs.version }}
+  SDK_REPO: ${{ inputs.sdk_repo }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install the SDK
+        run: |
+          if [ "${{ inputs.from }}" = github-release ]; then
+            gh release download "$TAG" -R "$SDK_REPO" -p "*.whl" -D wheels
+            pip install --find-links wheels "depz-camera-sdk[cpu]==$VERSION"
+          else
+            pip install "depz-camera-sdk[cpu]==$VERSION"
+          fi
+          pip install -r python/requirements-examples.txt
+      - run: python -c "import depz_camera_sdk as s; print(s.__version__)"
+      - run: ci/run_all.sh python
+
+  # The CPU engine pack (ONNX Runtime) for the native and C# depth examples. In 0.3.0 the
+  # native CLI downloads packs on Linux only: this job makes the Windows and macOS packs on
+  # Linux (`depz engines pack`) and hands them over; Linux runners download their own.
+  engines:
+    runs-on: ubuntu-latest
+    steps:
+      - name: The packs of the other platforms, made with the Linux CLI
+        run: |
+          a="depz-sdk-native-$VERSION-linux-x86_64"
+          gh release download "$TAG" -R "$SDK_REPO" -p "$a.tar.gz" -D sdk
+          tar -xzf "sdk/$a.tar.gz" -C sdk
+          mkdir packs
+          for plat in windows-amd64 macos-arm64; do
+            "sdk/$a/bin/depz" engines pack cpu --platform "$plat" -o "packs/engines-cpu-$plat.tar"
+          done
+          ls -l packs
+      - uses: actions/upload-artifact@v4
+        with: { name: engine-packs, path: packs }
+
+  native:
+    needs: engines
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, platform: linux-x86_64, ext: tar.gz }
+          - { os: windows-latest, platform: windows-amd64, ext: zip }
+          - { os: macos-15, platform: macos-arm64, ext: tar.gz }
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the native SDK
+        run: |
+          a="depz-sdk-native-$VERSION-${{ matrix.platform }}"
+          gh release download "$TAG" -R "$SDK_REPO" -p "$a.${{ matrix.ext }}" -p "$a.${{ matrix.ext }}.sha256" -D sdk
+          cd sdk
+          if command -v sha256sum >/dev/null; then sha256sum -c "$a.${{ matrix.ext }}.sha256"; else shasum -a 256 -c "$a.${{ matrix.ext }}.sha256"; fi
+          if [ "${{ matrix.ext }}" = zip ]; then unzip -q "$a.zip"; else tar -xzf "$a.tar.gz"; fi
+          echo "DEPZ_PREFIX=$PWD/$a" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        if: matrix.platform != 'linux-x86_64'
+        with: { name: engine-packs, path: packs }
+      - name: The CPU engine pack from the engines job (no download on Windows / macOS in 0.3.0)
+        if: matrix.platform != 'linux-x86_64'
+        run: echo "DEPZ_ENGINES_FROM=$PWD/packs/engines-cpu-${{ matrix.platform }}.tar" >> "$GITHUB_ENV"
+      - run: ci/run_all.sh native "$DEPZ_PREFIX"
+
+  csharp:
+    needs: engines
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, platform: linux-x86_64, ext: tar.gz }
+          - { os: windows-latest, platform: windows-amd64, ext: zip }
+          - { os: macos-15, platform: macos-arm64, ext: tar.gz }
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - name: The package version (NuGet form) and, from the release, the package
+        run: |
+          nv=$(python3 -c "import re,sys; v=sys.argv[1]; m=re.fullmatch(r'(\d+\.\d+\.\d+)(?:(a|b|rc)(\d+))?', v); assert m, v; print(m[1] + ('' if not m[2] else '-' + {'a':'alpha','b':'beta','rc':'rc'}[m[2]] + '.' + m[3]))" "$VERSION")
+          echo "NUGET_VERSION=$nv" >> "$GITHUB_ENV"
+          if [ "${{ inputs.from }}" = github-release ]; then
+            gh release download "$TAG" -R "$SDK_REPO" -p "Depz.Camera.Sdk.$nv.nupkg" -D csharp/packages
+          fi
+      - name: The engine CLI (bin/depz of the native archive) and, off Linux, the CPU pack
+        run: |
+          a="depz-sdk-native-$VERSION-${{ matrix.platform }}"
+          gh release download "$TAG" -R "$SDK_REPO" -p "$a.${{ matrix.ext }}" -D sdk
+          cd sdk
+          if [ "${{ matrix.ext }}" = zip ]; then unzip -q "$a.zip"; else tar -xzf "$a.tar.gz"; fi
+          x=; [ "${{ matrix.platform }}" = windows-amd64 ] && x=.exe
+          echo "DEPZ_CLI=$PWD/$a/bin/depz$x" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        if: matrix.platform != 'linux-x86_64'
+        with: { name: engine-packs, path: packs }
+      - if: matrix.platform != 'linux-x86_64'
+        run: echo "DEPZ_ENGINES_FROM=$PWD/packs/engines-cpu-${{ matrix.platform }}.tar" >> "$GITHUB_ENV"
+      - run: ci/run_all.sh csharp "$NUGET_VERSION"
+
+  # The Unity project (unity/): the package's sample scene opens and the SDK replays the sample
+  # recording, in batchmode (GameCI). It needs a Unity licence as repository secrets
+  # (UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD). Without them unity-licence says so in the run
+  # summary and the unity job is skipped (not green); on a release run (release=true) it fails.
+  unity-licence:
+    runs-on: ubuntu-latest
+    outputs:
+      present: ${{ steps.check.outputs.present }}
+    steps:
+      - id: check
+        env:
+          HAS_LICENCE: ${{ secrets.UNITY_LICENSE != '' && secrets.UNITY_EMAIL != '' && secrets.UNITY_PASSWORD != '' }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          echo "present=$HAS_LICENCE" >> "$GITHUB_OUTPUT"
+          if [ "$HAS_LICENCE" = true ]; then exit 0; fi
+          msg="no Unity licence secrets (UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD): the Unity check did not run"
+          {
+            echo "## Unity: not checked"
+            echo
+            echo "$msg."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$RELEASE" = true ]; then
+            echo "::error::$msg (a release run needs it)"
+            exit 1
+          fi
+          echo "::warning::$msg"
+
+  unity:
+    needs: unity-licence
+    if: needs.unity-licence.outputs.present == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The package of this version (SemVer form, from the SDK's GitHub release) and its sample
+        run: |
+          sv=$(python3 -c "import re,sys; v=sys.argv[1]; m=re.fullmatch(r'(\d+\.\d+\.\d+)(?:(a|b|rc)(\d+))?', v); assert m, v; print(m[1] + ('' if not m[2] else '-' + {'a':'alpha','b':'beta','rc':'rc'}[m[2]] + '.' + m[3]))" "$VERSION")
+          gh release download "$TAG" -R "$SDK_REPO" -p "com.depz.camera-sdk-$sv.tgz" -D unity/Packages
+          sed -i "s|com.depz.camera-sdk-[^\"]*\.tgz|com.depz.camera-sdk-$sv.tgz|" unity/Packages/manifest.json
+          cat unity/Packages/manifest.json
+          # The sample goes into Assets before Unity starts, with its .meta files: imported inside
+          # the check itself, its MonoBehaviour would compile only after a domain reload.
+          t=$(mktemp -d)
+          tar -xzf "unity/Packages/com.depz.camera-sdk-$sv.tgz" -C "$t" package/Samples~/LiveDepth
+          d="unity/Assets/Samples/DEPZ Camera SDK/$sv/Live depth"
+          mkdir -p "$d"
+          cp -R "$t/package/Samples~/LiveDepth/." "$d/"
+          ls "$d"
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity
+          targetPlatform: StandaloneLinux64
+          buildMethod: DepzExamplesCheck.Run
