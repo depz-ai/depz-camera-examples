@@ -26,6 +26,7 @@ int main() {
         std::printf("    mode %s%s\n", m.slug, m.is_default ? " (default)" : "");
     }
     std::printf("%u camera(s)\n", static_cast<unsigned>(cameras.size()));
+    std::fflush(stdout);  // the last line reaches a pipe before the process ends
     return 0;
   } catch (const depz::DepzError &e) {
     std::fprintf(stderr, "failed: %s (%s)\n", depz::code_name(e.code()), e.what());

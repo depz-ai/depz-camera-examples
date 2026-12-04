@@ -50,5 +50,6 @@ int main(int argc, char **argv) {
     std::fprintf(stderr, "failed: %s (%s)\n", depz::code_name(e.code()), e.what());
   }
   std::printf("%d frame(s)\n", n);
+  std::fflush(stdout);  // the last line reaches a pipe before the process ends
   return n > 0 ? 0 : 1;
 }

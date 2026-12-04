@@ -42,5 +42,6 @@ int main(int argc, char **argv) {
   }
   if (n > 0) std::printf("first frame at %lld us, last at %lld us\n", first_us, last_us);
   std::printf("%lld frame(s)\n", n);
+  std::fflush(stdout);  // the last line reaches a pipe before the process ends
   return n > 0 ? 0 : 1;
 }

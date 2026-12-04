@@ -72,5 +72,6 @@ int main(void) {
 done:
   depz_camera_list_release(list);
   depz_context_release(ctx);
+  fflush(stdout); /* the last line reaches a pipe before the process ends */
   return rc;
 }
