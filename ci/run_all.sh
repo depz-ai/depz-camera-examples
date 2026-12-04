@@ -21,7 +21,7 @@
 set -uo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 sample="$here/data/sample_stereo.mkv"
-out="$(mktemp -d)"
+out="$(mktemp -d "${TMPDIR:-/tmp}/run_all.XXXXXX")"
 failed=0
 names=()
 
