@@ -47,7 +47,8 @@ def on_class(fn, compatible):
     real = Path.read_bytes
 
     def read_bytes(self):
-        if str(self) == "/proc/device-tree/compatible":
+        # as_posix: on Windows str() of this path has backslashes.
+        if self.as_posix() == "/proc/device-tree/compatible":
             if compatible is None:
                 raise FileNotFoundError(self)
             return compatible
