@@ -22,6 +22,7 @@ foreach(ex list_cameras open_frames replay_recording depth_to_disk)
   if(WIN32)
     add_custom_command(TARGET ${ex}_cpp POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_RUNTIME_DLLS:${ex}_cpp> $<TARGET_FILE_DIR:${ex}_cpp>
+      COMMAND ${CMAKE_COMMAND} -E copy_directory "${depz_ENGINE_PLUGIN_DIR}" $<TARGET_FILE_DIR:${ex}_cpp>/depz-engines
       COMMAND_EXPAND_LISTS)
   endif()
 endforeach()

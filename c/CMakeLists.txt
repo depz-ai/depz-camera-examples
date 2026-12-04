@@ -23,9 +23,12 @@ foreach(ex list_cameras open_frames replay_recording depth_to_disk)
   else()
     target_link_libraries(${ex} PRIVATE depz::depz)
   endif()
-  if(WIN32)   # no RPATH on Windows: the SDK's DLLs beside the program
+  # No RPATH on Windows: the SDK's DLLs beside the program, and with them the engine plugins'
+  # folder (the SDK looks for its plugins in depz-engines\ beside depz_inference.dll).
+  if(WIN32)
     add_custom_command(TARGET ${ex} POST_BUILD
       COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_RUNTIME_DLLS:${ex}> $<TARGET_FILE_DIR:${ex}>
+      COMMAND ${CMAKE_COMMAND} -E copy_directory "${depz_ENGINE_PLUGIN_DIR}" $<TARGET_FILE_DIR:${ex}>/depz-engines
       COMMAND_EXPAND_LISTS)
   endif()
 endforeach()

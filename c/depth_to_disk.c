@@ -11,11 +11,19 @@
  * RK3566 / RK3562, S 320x192 on a Raspberry Pi), downloaded on first use; 0.3.0
  * has no default model. "--model sgbm --variant 360x640" runs the classical
  * matcher (no download, no engine pack). Prints "<n> file(s) written" last and
- * fails when it wrote none. OUT_DIR must exist.
+ * fails when it wrote none. OUT_DIR is created when missing (one level).
  */
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <direct.h>
+#define make_dir(path) _mkdir(path)
+#else
+#include <sys/stat.h>
+#define make_dir(path) mkdir(path, 0777)
+#endif
 
 #include <depz/depth.h> /* with inference.h and depz.h */
 
@@ -124,6 +132,10 @@ int main(int argc, char **argv) {
             "[--engine E]\n",
             argv[0]);
     return 2;
+  }
+  if (make_dir(out_dir) != 0 && errno != EEXIST) {
+    fprintf(stderr, "cannot create %s\n", out_dir);
+    return 1;
   }
 
   if (depz_context_create(NULL, &ctx) != DEPZ_OK) return fail("context");

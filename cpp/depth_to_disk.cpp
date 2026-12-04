@@ -10,8 +10,9 @@
 // Stereo V2 S 640x384 on a PC), downloaded on first use; 0.3.0 has no default
 // model. "--model sgbm --variant 360x640" runs the classical matcher (no download,
 // no engine pack). Prints "<n> file(s) written" last and fails when it wrote
-// none. OUT_DIR must exist.
+// none. OUT_DIR is created when missing.
 #include <cstdio>
+#include <filesystem>
 #include <fstream>
 #include <string>
 
@@ -39,6 +40,14 @@ int main(int argc, char **argv) {
                  "[--engine E]\n",
                  argv[0]);
     return 2;
+  }
+  {
+    std::error_code ec;
+    std::filesystem::create_directories(args.positional, ec);
+    if (ec) {
+      std::fprintf(stderr, "cannot create %s: %s\n", args.positional.c_str(), ec.message().c_str());
+      return 1;
+    }
   }
   int written = 0;
   try {
