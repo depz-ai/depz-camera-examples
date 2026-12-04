@@ -20,7 +20,7 @@ instead, and `MaxFrames` to stop after that many frames. A player takes the same
 
 The package carries the native libraries of every platform (Windows x64, Linux x64 and
 ARM64, macOS 15+ on Apple Silicon) as plugins; nothing else is installed for the classical
-matcher (`sgbm`). macOS: preview, not fully verified in 0.3.0. Jetson: later.
+matcher (`sgbm`). macOS: preview, not fully verified in 0.3.0. Jetson: preview, not fully verified in 0.3.0.
 
 ## Neural models: the engines
 
