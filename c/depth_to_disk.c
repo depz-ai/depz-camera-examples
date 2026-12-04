@@ -11,7 +11,7 @@
  * RK3566 / RK3562, S 320x192 on a Raspberry Pi), downloaded on first use; 0.3.0
  * has no default model. "--model sgbm --variant 360x640" runs the classical
  * matcher (no download, no engine pack). Prints "<n> file(s) written" last and
- * fails when it wrote none. OUT_DIR is created when missing (one level).
+ * fails when it wrote none. OUT_DIR is created when missing (every level).
  */
 #include <errno.h>
 #include <stdio.h>
@@ -95,6 +95,25 @@ static int write_pfm(const char *path, const depz_image_t *img) {
   return fclose(f) == 0;
 }
 
+/* OUT_DIR and every missing folder above it (mkdir -p); 1 on success. */
+static int make_dirs(const char *dir) {
+  char path[4096];
+  size_t i, n = strlen(dir);
+  if (n == 0 || n >= sizeof path) return 0;
+  memcpy(path, dir, n + 1);
+  for (i = 1; i <= n; i++) {
+    if (path[i] == '/' || path[i] == '\\' || path[i] == '\0') {
+      char c = path[i];
+      if (path[i - 1] != ':' && path[i - 1] != '/' && path[i - 1] != '\\') { /* not "C:" nor "//" */
+        path[i] = '\0';
+        if (make_dir(path) != 0 && errno != EEXIST) return 0;
+        path[i] = c;
+      }
+    }
+  }
+  return 1;
+}
+
 int main(int argc, char **argv) {
   const char *out_dir = NULL, *camera = NULL, *recording = DEPZ_EXAMPLES_SAMPLE;
   const char *model = NULL, *variant = NULL, *engine = NULL;
@@ -133,7 +152,7 @@ int main(int argc, char **argv) {
             argv[0]);
     return 2;
   }
-  if (make_dir(out_dir) != 0 && errno != EEXIST) {
+  if (!make_dirs(out_dir)) {
     fprintf(stderr, "cannot create %s\n", out_dir);
     return 1;
   }

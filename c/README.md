@@ -16,7 +16,7 @@ ctest --test-dir build              # every example on the sample recording
 |---|---|
 | `list_cameras` | none |
 | `open_frames` | `[--camera [SERIAL]] [--recording PATH] [--frames N]` |
-| `depth_to_disk` | `OUT_DIR [--camera [SERIAL]] [--recording PATH] [--frames N] [--model M] [--variant V] [--engine E]` (OUT_DIR is created when missing, one level) |
+| `depth_to_disk` | `OUT_DIR [--camera [SERIAL]] [--recording PATH] [--frames N] [--model M] [--variant V] [--engine E]` (OUT_DIR is created when missing) |
 | `replay_recording` | `[PATH]` |
 
 They print what the Python examples of the same name print. Without
