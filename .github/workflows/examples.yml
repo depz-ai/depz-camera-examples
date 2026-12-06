@@ -113,7 +113,9 @@ jobs:
           a="depz-sdk-native-$VERSION-${{ matrix.platform }}"
           gh release download "$TAG" -R "$SDK_REPO" -p "$a.${{ matrix.ext }}" -p "$a.${{ matrix.ext }}.sha256" -D sdk
           cd sdk
-          if command -v sha256sum >/dev/null; then sha256sum -c "$a.${{ matrix.ext }}.sha256"; else shasum -a 256 -c "$a.${{ matrix.ext }}.sha256"; fi
+          # releases up to 0.3.4 wrote the Windows archive's .sha256 with CRLF: the name then ends in \r
+          tr -d '\r' < "$a.${{ matrix.ext }}.sha256" > sum.txt
+          if command -v sha256sum >/dev/null; then sha256sum -c sum.txt; else shasum -a 256 -c sum.txt; fi
           if [ "${{ matrix.ext }}" = zip ]; then unzip -q "$a.zip"; else tar -xzf "$a.tar.gz"; fi
           echo "DEPZ_PREFIX=$PWD/$a" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
