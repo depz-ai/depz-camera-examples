@@ -2,7 +2,7 @@
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r python/requirements.txt       # the SDK 0.3.0 with the CPU engine
+.venv/bin/pip install -r python/requirements.txt       # the SDK 0.3.4 with the CPU engine
 .venv/bin/python python/open_frames.py                 # the sample recording
 .venv/bin/python python/open_frames.py --camera        # the first usable camera
 ```
@@ -28,7 +28,7 @@ it never writes to the camera. A program of your own that leaves the
 `RecalibrationConfig` out gets the SDK's default for a live camera:
 continuous recalibration, the correction stored in the camera.
 
-Every depth stage names its model (0.3.0 has no default model): the one for
+Every depth stage names its model (the SDK has no default model): the one for
 the device class, Lite Any Stereo V2 (`lite-any-stereo`) `v2-s-640x384` on a PC,
 `lite-any-stereo-m` `v2-m-640x384` on RK3588 / RK3582 / RK3576, `v2-s-480x288` on RK3568 / RK3566 /
 RK3562, `v2-s-320x192` on a Raspberry Pi; it is downloaded on first use.

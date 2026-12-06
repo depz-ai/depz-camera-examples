@@ -5,9 +5,9 @@ libraries of every platform). The version is a build property:
 
 ```bash
 cd csharp
-dotnet run --project OpenFrames -p:DepzSdkVersion=0.3.0
-dotnet run --project OpenFrames -p:DepzSdkVersion=0.3.0 -- --camera
-dotnet run --project DepthToDisk -p:DepzSdkVersion=0.3.0 -- out --frames 5
+dotnet run --project OpenFrames -p:DepzSdkVersion=0.3.4
+dotnet run --project OpenFrames -p:DepzSdkVersion=0.3.4 -- --camera
+dotnet run --project DepthToDisk -p:DepzSdkVersion=0.3.4 -- out --frames 5
 ```
 
 A package that is not on nuget.org (a release candidate from the SDK's GitHub
@@ -26,7 +26,7 @@ sample recording is copied beside each program and is the default source.
 
 ## Neural models: the engine pack
 
-`DepthToDisk` names the Lite Any Stereo model for the device class (0.3.0 has no
+`DepthToDisk` names the Lite Any Stereo model for the device class (the SDK has no
 default model), and a neural model runs on an engine whose vendor runtime is installed
 once per machine with the native archive's CLI, `bin/depz` (the NuGet package carries the
 libraries, not the CLI: take `bin/depz` from `depz-sdk-native-<version>-<platform>` of the
@@ -38,8 +38,8 @@ depz engines install openvino   # Intel CPU / GPU / NPU
 depz engines list               # what is installed
 ```
 
-In 0.3.0 the CLI downloads on Linux only. On Windows and macOS make the pack on a Linux
-machine and install it from the file:
+Offline, or for another machine, make the pack where the CLI can download and install it
+from the file:
 
 ```bash
 depz engines pack cpu --platform windows-amd64 -o engines.tar   # on Linux (or macos-arm64)

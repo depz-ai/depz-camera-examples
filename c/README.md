@@ -6,7 +6,7 @@ Download the native SDK for your platform from the SDK's GitHub release
 it; then, from the repository's root (it builds the C++ examples too):
 
 ```bash
-cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.3.0-linux-x86_64
+cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.3.4-linux-x86_64
 cmake --build build
 ctest --test-dir build              # every example on the sample recording
 ./build/c/open_frames --camera      # the first usable camera
@@ -26,7 +26,7 @@ and `depz`); with pkg-config, `pkg-config --cflags --libs depz-depth`.
 
 ## Neural models: the engine pack
 
-`depth_to_disk` names the Lite Any Stereo model for the device class (0.3.0 has no
+`depth_to_disk` names the Lite Any Stereo model for the device class (the SDK has no
 default model), and a neural model runs on an engine whose vendor runtime is installed
 once per machine with the native archive's CLI, `bin/depz`:
 
@@ -36,8 +36,8 @@ depz engines install openvino   # Intel CPU / GPU / NPU
 depz engines list               # what is installed
 ```
 
-In 0.3.0 the CLI downloads on Linux only. On Windows and macOS make the pack on a Linux
-machine and install it from the file:
+Offline, or for another machine, make the pack where the CLI can download and install it
+from the file:
 
 ```bash
 depz engines pack cpu --platform windows-amd64 -o engines.tar   # on Linux (or macos-arm64)

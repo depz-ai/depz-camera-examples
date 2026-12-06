@@ -2,7 +2,7 @@ name: Examples
 
 # Runs every example against one released (or pre-released) DEPZ camera SDK, on the
 # sample recording: no camera. Started by hand for a version, e.g. after the SDK's
-# release run:   gh workflow run examples.yml -f version=0.3.0rc1
+# release run:   gh workflow run examples.yml -f version=0.3.4rc1
 #
 #   Python   the wheels from PyPI (pip install depz-camera-sdk[cpu]==VERSION), or with
 #            from=github-release from the SDK's GitHub release (a pre-release not on PyPI)
@@ -12,7 +12,13 @@ name: Examples
 #            needs the Unity licence secrets. Without them the unity job is skipped (grey, a
 #            warning in the run summary), and with release=true the run fails instead:
 #            gh workflow run examples.yml -f version=0.3.0 -f from=github-release -f release=true
+# On every push to main and every pull request it runs for the version the examples pin
+# (python/requirements.txt; ci/sdk_version.sh also checks that the other pins agree): an example
+# that no longer runs against the SDK it documents fails before it is merged.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
       version:
@@ -35,9 +41,8 @@ permissions:
   contents: read
 
 env:
-  VERSION: ${{ inputs.version }}
-  TAG: v${{ inputs.version }}
-  SDK_REPO: ${{ inputs.sdk_repo }}
+  VERSION: ${{ inputs.version }}        # empty on a push: ci/sdk_version.sh sets it from the pin
+  SDK_REPO: ${{ inputs.sdk_repo || 'depz-ai/depz-camera-sdk' }}
   GH_TOKEN: ${{ github.token }}
 
 jobs:
@@ -50,6 +55,8 @@ jobs:
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@v4
+      - name: The SDK version (given, or the examples' pin)
+        run: bash ci/sdk_version.sh >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Install the SDK
@@ -70,6 +77,9 @@ jobs:
   engines:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - name: The SDK version (given, or the examples' pin)
+        run: bash ci/sdk_version.sh >> "$GITHUB_ENV"
       - name: The packs of the other platforms, made with the Linux CLI
         run: |
           a="depz-sdk-native-$VERSION-linux-x86_64"
@@ -96,6 +106,8 @@ jobs:
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@v4
+      - name: The SDK version (given, or the examples' pin)
+        run: bash ci/sdk_version.sh >> "$GITHUB_ENV"
       - name: Download the native SDK
         run: |
           a="depz-sdk-native-$VERSION-${{ matrix.platform }}"
@@ -125,6 +137,8 @@ jobs:
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@v4
+      - name: The SDK version (given, or the examples' pin)
+        run: bash ci/sdk_version.sh >> "$GITHUB_ENV"
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: "8.0.x" }
       - name: The package version (NuGet form) and, from the release, the package
@@ -183,6 +197,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: The SDK version (given, or the examples' pin)
+        run: bash ci/sdk_version.sh >> "$GITHUB_ENV"
       - name: The package of this version (SemVer form, from the SDK's GitHub release) and its sample
         run: |
           sv=$(python3 -c "import re,sys; v=sys.argv[1]; m=re.fullmatch(r'(\d+\.\d+\.\d+)(?:(a|b|rc)(\d+))?', v); assert m, v; print(m[1] + ('' if not m[2] else '-' + {'a':'alpha','b':'beta','rc':'rc'}[m[2]] + '.' + m[3]))" "$VERSION")
