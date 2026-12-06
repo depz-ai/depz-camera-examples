@@ -1,6 +1,6 @@
 # Builds the C (c/) and C++ (cpp/) examples against an installed DEPZ SDK:
 #
-#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.3.4-<platform>
+#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.3.5-<platform>
 #   cmake --build build
 #   ctest --test-dir build        # every example on the sample recording
 cmake_minimum_required(VERSION 3.21)  # $<TARGET_RUNTIME_DLLS> (Windows)
