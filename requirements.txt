@@ -5,7 +5,7 @@
 # dml for AMD on Windows, ...; add tensorrt12 next to cuda12-bundled for NVIDIA TensorRT)
 # - see the SDK documentation at https://depz.ai/developers
 # When a new version ships, bump the number below.
-depz-camera-sdk[openvino,cpu]==0.3.5
+depz-camera-sdk[openvino,cpu]==0.4.1
 
 numpy
 opencv-python

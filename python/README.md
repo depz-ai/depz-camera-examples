@@ -2,7 +2,7 @@
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r python/requirements.txt       # the SDK 0.3.5 with the CPU engine
+.venv/bin/pip install -r python/requirements.txt       # the SDK 0.4.1 with the CPU engine
 .venv/bin/python python/open_frames.py                 # the sample recording
 .venv/bin/python python/open_frames.py --camera        # the first usable camera
 ```
