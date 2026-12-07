@@ -1,5 +1,5 @@
 {
   "dependencies": {
-    "com.depz.camera-sdk": "file:com.depz.camera-sdk-0.4.1.tgz"
+    "com.depz.camera-sdk": "file:com.depz.camera-sdk-0.4.2.tgz"
   }
 }

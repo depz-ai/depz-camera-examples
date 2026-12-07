@@ -1,6 +1,6 @@
 # The C++ examples (C++17, depz/depz.hpp), built against an installed DEPZ SDK:
 #
-#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.4.1-linux-x86_64
+#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.4.2-linux-x86_64
 #   cmake --build build
 #
 # The programs are named <example>_cpp, beside the C ones of ../c.
