@@ -1,13 +1,13 @@
 <Project>
   <!-- Every example: .NET 8, the Depz.Camera.Sdk package of the version given
-       (dotnet build -p:DepzSdkVersion=0.4.2), the sample recording beside the program. -->
+       (dotnet build -p:DepzSdkVersion=0.4.4), the sample recording beside the program. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <DepzSdkVersion Condition="'$(DepzSdkVersion)' == ''">0.4.2</DepzSdkVersion>
+    <DepzSdkVersion Condition="'$(DepzSdkVersion)' == ''">0.4.4</DepzSdkVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Depz.Camera.Sdk" Version="$(DepzSdkVersion)" />
