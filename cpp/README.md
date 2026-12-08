@@ -12,7 +12,7 @@ Built together with the C examples from the repository's root (see
 and take the same arguments as the C ones:
 
 ```bash
-cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.4.5-linux-x86_64
+cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.4.6-linux-x86_64
 cmake --build build
 ./build/cpp/depth_to_disk_cpp out --frames 5
 ```
