@@ -1,7 +1,7 @@
 # DEPZ Camera Examples — hands-on example projects for DEPZ stereo depth cameras
 
 Seven small, self-contained example projects for the [DEPZ](https://depz.ai?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme)
-stereo depth cameras, and [short SDK examples](#sdk-examples-030-python-c-c-c) in
+stereo depth cameras, and [short SDK examples](#sdk-examples-045-python-c-c-c) in
 Python, C, C++ and C#. Each example project is a single Python file, runs in
 about ten minutes on a desk, and ends in a number you can check with a tape measure.
 
@@ -10,6 +10,25 @@ against real hardware and then argued with a ruler, and the measured error —
 including where the camera reads short — is written down in each project’s full article on depz.ai.
 
 **Web versions with interactive demos and the full write-ups:** https://depz.ai/r/gh-cam-examples
+
+These examples are for SDK 0.4.5. The default branch `main` follows the current release; each release has its own
+branch (`v0.4.5`, `v0.4.4`, ...) whose `requirements.txt` pins that version:
+`git clone --branch v0.4.5 https://github.com/depz-ai/depz-camera-examples.git`.
+
+## Languages
+
+| Language | Examples here |
+|---|---|
+| Python | the seven example projects and nine short SDK examples |
+| C | four short SDK examples ([c/](c/)) |
+| C++ | four short SDK examples ([cpp/](cpp/)) |
+| C# | four short SDK examples ([csharp/](csharp/)) |
+| Unity | a minimal project with the SDK's sample scene ([unity/](unity/)) |
+| Rust, Java, TypeScript / Node.js | none here yet: each language's [SDK docs](https://depz.ai/developers/depth-cameras/docs?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme) carry a first program |
+| Swift, Android (Kotlin) | none yet |
+
+All examples here are for the stereo cameras; there are none yet for the mono Odin
+cameras or the wide-angle view window.
 
 ## The example projects
 
