@@ -1,6 +1,6 @@
 # DEPZ Camera Examples — hands-on example projects for DEPZ stereo depth cameras
 
-Seven small, self-contained example projects for the [DEPZ](https://depz.ai)
+Seven small, self-contained example projects for the [DEPZ](https://depz.ai?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme)
 stereo depth cameras, and [short SDK examples](#sdk-examples-030-python-c-c-c) in
 Python, C, C++ and C#. Each example project is a single Python file, runs in
 about ten minutes on a desk, and ends in a number you can check with a tape measure.
@@ -9,7 +9,7 @@ Nothing here is a toy demo that only works in the video. Every example project w
 against real hardware and then argued with a ruler, and the measured error —
 including where the camera reads short — is written down in each project’s full article on depz.ai.
 
-**Web versions with interactive demos and the full write-ups:** https://depz.ai/developers/depth-cameras/example-projects
+**Web versions with interactive demos and the full write-ups:** https://depz.ai/r/gh-cam-examples
 
 ## The example projects
 
@@ -94,7 +94,7 @@ python -m venv .venv
 `requirements.txt` installs the SDK with OpenVINO (Intel / AMD CPUs, Intel
 GPU and NPU) and the ONNX Runtime CPU engine. With an NVIDIA GPU, replace
 `cpu` there by `cuda12-bundled` (and add `tensorrt12` for TensorRT); the
-[install selector](https://depz.ai/developers/sdk) lists every option.
+[install selector](https://depz.ai/developers/sdk?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme) lists every option.
 
 Then run any example project directly:
 
@@ -117,9 +117,9 @@ machine.
 
 ## Documentation
 
-- SDK documentation and downloads: <https://depz.ai/developers>
+- SDK documentation and downloads: [https://depz.ai/developers](https://depz.ai/developers?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme)
 - These examples on the website:
-  <https://depz.ai/developers/depth-cameras/example-projects>
+  [https://depz.ai/developers/depth-cameras/example-projects](https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme)
 - The companion series for the DEPZ USB sensors:
   [depz-sensor-examples](https://github.com/depz-ai/depz-sensor-examples)
 
