@@ -11,9 +11,9 @@ including where the camera reads short — is written down in each project’s f
 
 **Web versions with interactive demos and the full write-ups:** https://depz.ai/r/gh-cam-examples
 
-These examples are for SDK 0.4.6. The default branch `main` follows the current release; each release has its own
-branch (`v0.4.6`, `v0.4.5`, ...) whose `requirements.txt` pins that version:
-`git clone --branch v0.4.6 https://github.com/depz-ai/depz-camera-examples.git`.
+These examples are for SDK 0.4.7. The default branch `main` follows the current release; each release has its own
+branch (`v0.4.7`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
+`git clone --branch v0.4.7 https://github.com/depz-ai/depz-camera-examples.git`.
 
 ## Languages
 
@@ -50,7 +50,7 @@ to fit a standing person into a room-sized frame, and bone lengths are not
 something a tape measure can settle — so the example project could not keep the promise the
 rest of the series makes.
 
-## SDK examples (0.4.6): Python, C, C++, C#
+## SDK examples (0.4.7): Python, C, C++, C#
 
 Short programs, one task each, the same task in every language. Each one runs
 without a camera on the sample recording in [`data/`](data/) (one second of a
@@ -87,8 +87,8 @@ engine).
   example project runs on a recording: `python examples/01_first_depth_map/first_depth_map.py session.mkv`.
 - Python 3.10 or newer.
 - Windows 10+ (x64), Linux (x86_64 or ARM64, glibc 2.28+) or macOS 15+ on
-  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.4.6.
-  Jetson: preview, not fully verified in 0.4.6. The SDK itself also runs on Windows 11 ARM64, but these
+  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.4.7.
+  Jetson: preview, not fully verified in 0.4.7. The SDK itself also runs on Windows 11 ARM64, but these
   example projects have not been tried there: `requirements.txt` asks for
   `opencv-python` (the examples draw their windows with it), and PyPI has no
   wheel of it for that platform.
@@ -129,8 +129,8 @@ Example project 5 needs MediaPipe, which has to be installed separately — see
 
 [`.github/workflows/examples.yml`](.github/workflows/examples.yml) runs every
 example of every language on the sample recording against one SDK version, on
-Linux, Windows and macOS (macOS: preview, not fully verified in 0.4.6;
-`gh workflow run examples.yml -f version=0.4.6`).
+Linux, Windows and macOS (macOS: preview, not fully verified in 0.4.7;
+`gh workflow run examples.yml -f version=0.4.7`).
 `ci/run_all.sh python | native PREFIX | csharp VERSION` does the same on your
 machine.
 

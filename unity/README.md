@@ -6,13 +6,13 @@ A minimal Unity project with the DEPZ camera SDK's Unity package,
 ## Install the package
 
 The package is a tarball of the SDK's GitHub release:
-`com.depz.camera-sdk-0.4.6.tgz`. Put it into `unity/Packages/` (this project's
-`Packages/manifest.json` references it there, `file:com.depz.camera-sdk-0.4.6.tgz`)
+`com.depz.camera-sdk-0.4.7.tgz`. Put it into `unity/Packages/` (this project's
+`Packages/manifest.json` references it there, `file:com.depz.camera-sdk-0.4.7.tgz`)
 and open the project (Unity 2021.3 or newer; the project is saved with 6000.3.5f2).
 In a project of your own: **Window > Package Manager > + > Add package from tarball**.
 
 Then, on the package's page, **Samples > Live depth > Import**, and open
-`Assets/Samples/DEPZ Camera SDK/0.4.6/Live depth/LiveDepth.unity`. Its `DepzLiveDepth`
+`Assets/Samples/DEPZ Camera SDK/0.4.7/Live depth/LiveDepth.unity`. Its `DepzLiveDepth`
 component shows the first camera's depth in a `Texture2D`; set `RecordingPath` to an
 `.mkv` (for instance `data/sample_stereo.mkv` of this repository) to play a recording
 instead, and `MaxFrames` to stop after that many frames. A player takes the same as
@@ -20,7 +20,7 @@ instead, and `MaxFrames` to stop after that many frames. A player takes the same
 
 The package carries the native libraries of every platform (Windows x64, Linux x64 and
 ARM64, macOS 15+ on Apple Silicon) as plugins; nothing else is installed for the classical
-matcher (`sgbm`). macOS: preview, not fully verified in 0.4.6. Jetson: preview, not fully verified in 0.4.6.
+matcher (`sgbm`). macOS: preview, not fully verified in 0.4.7. Jetson: preview, not fully verified in 0.4.7.
 
 ## Neural models: the engines
 
