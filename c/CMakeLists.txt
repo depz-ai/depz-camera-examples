@@ -1,7 +1,7 @@
 # The C and C++ examples, built against an installed DEPZ SDK (an unpacked
 # depz-sdk-native-<version>-<platform> archive):
 #
-#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.4.6-linux-x86_64
+#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.4.7-linux-x86_64
 #   cmake --build build
 #
 # (this file is c/CMakeLists.txt; the top-level CMakeLists.txt builds C and C++ together)

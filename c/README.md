@@ -6,7 +6,7 @@ Download the native SDK for your platform from the SDK's GitHub release
 it; then, from the repository's root (it builds the C++ examples too):
 
 ```bash
-cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.4.6-linux-x86_64
+cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.4.7-linux-x86_64
 cmake --build build
 ctest --test-dir build              # every example on the sample recording
 ./build/c/open_frames --camera      # the first usable camera

@@ -2,7 +2,7 @@ name: Examples
 
 # Runs every example against one released (or pre-released) DEPZ camera SDK, on the
 # sample recording: no camera. Started by hand for a version, e.g. after the SDK's
-# release run:   gh workflow run examples.yml -f version=0.4.6rc1
+# release run:   gh workflow run examples.yml -f version=0.4.7rc1
 #
 #   Python   the wheels from PyPI (pip install depz-camera-sdk[cpu]==VERSION), or with
 #            from=github-release from the SDK's GitHub release (a pre-release not on PyPI)
