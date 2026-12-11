@@ -123,7 +123,7 @@ jobs:
           # releases up to 0.3.4 wrote the Windows archive's .sha256 with CRLF: the name then ends in \r
           tr -d '\r' < "$a.${{ matrix.ext }}.sha256" > sum.txt
           if command -v sha256sum >/dev/null; then sha256sum -c sum.txt; else shasum -a 256 -c sum.txt; fi
-          if [ "${{ matrix.ext }}" = zip ]; then unzip -q "$a.zip"; else tar -xzf "$a.tar.gz"; fi
+          if [ "${{ matrix.ext }}" = zip ]; then if command -v unzip >/dev/null; then unzip -q "$a.zip"; else 7z x -y "$a.zip" >/dev/null; fi; else tar -xzf "$a.tar.gz"; fi
           echo "DEPZ_PREFIX=$PWD/$a" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         if: matrix.platform != 'linux-x86_64'
@@ -162,7 +162,7 @@ jobs:
           a="depz-sdk-native-$VERSION-${{ matrix.platform }}"
           gh release download "$TAG" -R "$SDK_REPO" -p "$a.${{ matrix.ext }}" -D sdk
           cd sdk
-          if [ "${{ matrix.ext }}" = zip ]; then unzip -q "$a.zip"; else tar -xzf "$a.tar.gz"; fi
+          if [ "${{ matrix.ext }}" = zip ]; then if command -v unzip >/dev/null; then unzip -q "$a.zip"; else 7z x -y "$a.zip" >/dev/null; fi; else tar -xzf "$a.tar.gz"; fi
           x=; [ "${{ matrix.platform }}" = windows-amd64 ] && x=.exe
           echo "DEPZ_CLI=$PWD/$a/bin/depz$x" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
