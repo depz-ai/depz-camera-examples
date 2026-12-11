@@ -1,6 +1,6 @@
 # DEPZ Camera Examples — hands-on example projects for DEPZ stereo depth cameras
 
-Seven small, self-contained example projects for the [DEPZ](https://depz.ai?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme)
+Seven small, self-contained example projects for the [DEPZ](https://depz.ai/developers/depth-cameras/sdk?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=intro)
 stereo depth cameras, and [short SDK examples](#sdk-examples-045-python-c-c-c) in
 Python, C, C++ and C#. Each example project is a single Python file, runs in
 about ten minutes on a desk, and ends in a number you can check with a tape measure.
@@ -9,7 +9,7 @@ Nothing here is a toy demo that only works in the video. Every example project w
 against real hardware and then argued with a ruler, and the measured error —
 including where the camera reads short — is written down in each project’s full article on depz.ai.
 
-**Web versions with interactive demos and the full write-ups:** https://depz.ai/r/gh-cam-examples
+**Web versions with interactive demos and the full write-ups:** [depz.ai/developers/depth-cameras/example-projects](https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=article)
 
 These examples are for SDK 0.4.7. The default branch `main` follows the current release; each release has its own
 branch (`v0.4.7`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
@@ -24,7 +24,7 @@ branch (`v0.4.7`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
 | C++ | four short SDK examples ([cpp/](cpp/)) |
 | C# | four short SDK examples ([csharp/](csharp/)) |
 | Unity | a minimal project with the SDK's sample scene ([unity/](unity/)) |
-| Rust, Java, TypeScript / Node.js | none here yet: each language's [SDK docs](https://depz.ai/developers/depth-cameras/docs?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme) carry a first program |
+| Rust, Java, TypeScript / Node.js | none here yet: each language's [SDK docs](https://depz.ai/developers/depth-cameras/docs?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=docs) carry a first program |
 | Swift, Android (Kotlin) | none yet |
 
 All examples here are for the stereo cameras; there are none yet for the mono Odin
@@ -113,7 +113,7 @@ python -m venv .venv
 `requirements.txt` installs the SDK with OpenVINO (Intel / AMD CPUs, Intel
 GPU and NPU) and the ONNX Runtime CPU engine. With an NVIDIA GPU, replace
 `cpu` there by `cuda12-bundled` (and add `tensorrt12` for TensorRT); the
-[install selector](https://depz.ai/developers/sdk?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme) lists every option.
+[install selector](https://depz.ai/developers/depth-cameras/sdk?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=selector) lists every option.
 
 Then run any example project directly:
 
@@ -136,9 +136,9 @@ machine.
 
 ## Documentation
 
-- SDK documentation and downloads: [https://depz.ai/developers](https://depz.ai/developers?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme)
+- SDK documentation and downloads: [depz.ai/developers/depth-cameras/sdk](https://depz.ai/developers/depth-cameras/sdk?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=footer)
 - These examples on the website:
-  [https://depz.ai/developers/depth-cameras/example-projects](https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=docs&utm_campaign=camera-examples&utm_content=readme)
+  [depz.ai/developers/depth-cameras/example-projects](https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=example-projects)
 - The companion series for the DEPZ USB sensors:
   [depz-sensor-examples](https://github.com/depz-ai/depz-sensor-examples)
 

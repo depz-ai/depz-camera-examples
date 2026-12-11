@@ -1,7 +1,7 @@
 # Get a depth map from a stereo camera in Python
 
 > **Full article — the physics, the measured numbers, interactive demos:**
-> https://depz.ai/developers/depth-cameras/example-projects/first-depth-map
+> [depz.ai/developers/depth-cameras/example-projects/first-depth-map](https://depz.ai/developers/depth-cameras/example-projects/first-depth-map?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=01-first-depth-map-page)
 
 Connect a DEPZ stereo camera, read a live depth map, and learn what a depth pixel is worth — a real accuracy check: 2.94 m measured vs 2.99 m taped.
 
@@ -9,7 +9,7 @@ Connect a DEPZ stereo camera, read a live depth map, and learn what a depth pixe
 
 *Left: the camera's rectified left eye. Right: the depth map (warm colours = near, cold = far). The crosshair sits on a sheet of cardboard; the camera says 2.94 m, the tape measure says 2.99 m. Arguing with a tape measure is the whole point — [see below](#now-argue-with-a-tape-measure).*
 
-Hardware used: [DEPZ Minima stereo camera](https://depz.ai/product/stereo-camera-minima-wide-lenses) or [DEPZ Varius](https://depz.ai/product/stereo-camera-varius-regular-baseline-wide-lenses).
+Hardware used: [DEPZ Minima stereo camera](https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=01-first-depth-map-hardware) or [DEPZ Varius](https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=01-first-depth-map-hardware).
 
 **Goal:** plug in a DEPZ stereo camera and, in under ten minutes, have a live window where every pixel knows how far away it is — with the distance in metres shown under your mouse cursor.
 
@@ -45,6 +45,6 @@ The first run downloads a ~24 MB neural network; after that the pipeline starts 
 
 ## The full write-up
 
-This README is only the launch pad. The physics, the measured numbers, every flag and the interactive demos are in the full article: **[Get a depth map from a stereo camera in Python](https://depz.ai/developers/depth-cameras/example-projects/first-depth-map)**.
+This README is only the launch pad. The physics, the measured numbers, every flag and the interactive demos are in the full article: **[Get a depth map from a stereo camera in Python](https://depz.ai/developers/depth-cameras/example-projects/first-depth-map?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=01-first-depth-map-article)**.
 
 The complete program: [`first_depth_map.py`](./first_depth_map.py).

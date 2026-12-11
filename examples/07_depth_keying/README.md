@@ -1,7 +1,7 @@
 # Remove the background by depth — a green screen without the green
 
 > **Full article — the physics, the measured numbers, interactive demos:**
-> https://depz.ai/developers/depth-cameras/example-projects/depth-keying
+> [depz.ai/developers/depth-cameras/example-projects/depth-keying](https://depz.ai/developers/depth-cameras/example-projects/depth-keying?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=07-depth-keying-page)
 
 Cut the background by distance instead of colour: flying-pixel filtering, a feathered mask, and the measured 5–10 cm cost of a clean edge.
 
@@ -9,7 +9,7 @@ Cut the background by distance instead of colour: flying-pixel filtering, a feat
 
 *Everything closer than 1.60 m is kept, everything beyond it is blurred away — 29 % of the frame survived the cut. The mask is the model's, the anonymity is the author's.*
 
-Hardware used: [DEPZ Minima stereo camera](https://depz.ai/product/stereo-camera-minima-wide-lenses) or [DEPZ Varius](https://depz.ai/product/stereo-camera-varius-regular-baseline-wide-lenses).
+Hardware used: [DEPZ Minima stereo camera](https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=07-depth-keying-hardware) or [DEPZ Varius](https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=07-depth-keying-hardware).
 
 **Goal:** cut the background out by **distance**. No cloth, no lighting rig, no chroma spill — and it works in front of a bookshelf, a kitchen or a moving street, where a green screen would need a whole studio.
 
@@ -29,6 +29,6 @@ python depth_keying.py
 
 ## The full write-up
 
-This README is only the launch pad. The physics, the measured numbers, every flag and the interactive demos are in the full article: **[Remove the background by depth — a green screen without the green](https://depz.ai/developers/depth-cameras/example-projects/depth-keying)**.
+This README is only the launch pad. The physics, the measured numbers, every flag and the interactive demos are in the full article: **[Remove the background by depth — a green screen without the green](https://depz.ai/developers/depth-cameras/example-projects/depth-keying?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=07-depth-keying-article)**.
 
 The complete program: [`depth_keying.py`](./depth_keying.py).
