@@ -3,7 +3,7 @@
 #   cpu      - ONNX Runtime, on every platform (CoreML included on Apple Silicon)
 # For a GPU, swap "cpu" for one of the SDK's other extras (cuda12-bundled for NVIDIA,
 # dml for AMD on Windows, ...; add tensorrt12 next to cuda12-bundled for NVIDIA TensorRT)
-# - see the SDK documentation at https://depz.ai/developers
+# - see the SDK documentation at https://depz.ai/developers/depth-cameras/sdk?utm_source=examples&utm_medium=docs&utm_campaign=camera-sdk&utm_content=sdk
 # When a new version ships, bump the number below.
 depz-camera-sdk[openvino,cpu]==0.4.7
 

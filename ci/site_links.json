@@ -1,0 +1,323 @@
+{
+ "about": "Every human-clickable link to depz.ai in this repository, tagged (ci/check_site_links.py writes and checks it; direct page URLs, no redirects). utm_source: github (READMEs) or examples (code comments); utm_medium: readme or docs; utm_campaign: the product.",
+ "exempt": [
+  {
+   "urls": "https://depz\\.ai/examples/[A-Za-z0-9_.-]+\\.(webp|png|jpe?g|gif)",
+   "reason": "embedded images of the site (not links)"
+  }
+ ],
+ "links": [
+  {
+   "file": "README.md",
+   "url": "https://depz.ai/developers/depth-cameras/docs?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=docs",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "docs"
+  },
+  {
+   "file": "README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=article",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "article"
+  },
+  {
+   "file": "README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=example-projects",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "example-projects"
+  },
+  {
+   "file": "README.md",
+   "url": "https://depz.ai/developers/depth-cameras/sdk?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=footer",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "footer"
+  },
+  {
+   "file": "README.md",
+   "url": "https://depz.ai/developers/depth-cameras/sdk?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=intro",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "intro"
+  },
+  {
+   "file": "README.md",
+   "url": "https://depz.ai/developers/depth-cameras/sdk?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=selector",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "selector"
+  },
+  {
+   "file": "examples/01_first_depth_map/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/first-depth-map?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=01-first-depth-map-article",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "01-first-depth-map-article"
+  },
+  {
+   "file": "examples/01_first_depth_map/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/first-depth-map?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=01-first-depth-map-page",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "01-first-depth-map-page"
+  },
+  {
+   "file": "examples/01_first_depth_map/README.md",
+   "url": "https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=01-first-depth-map-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "01-first-depth-map-hardware"
+  },
+  {
+   "file": "examples/01_first_depth_map/README.md",
+   "url": "https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=01-first-depth-map-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "01-first-depth-map-hardware"
+  },
+  {
+   "file": "examples/02_virtual_ruler/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/first-depth-map?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-first-depth-map",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "02-virtual-ruler-first-depth-map"
+  },
+  {
+   "file": "examples/02_virtual_ruler/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/virtual-ruler?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-article",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "02-virtual-ruler-article"
+  },
+  {
+   "file": "examples/02_virtual_ruler/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/virtual-ruler?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-page",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "02-virtual-ruler-page"
+  },
+  {
+   "file": "examples/02_virtual_ruler/README.md",
+   "url": "https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "02-virtual-ruler-hardware"
+  },
+  {
+   "file": "examples/02_virtual_ruler/README.md",
+   "url": "https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "02-virtual-ruler-hardware"
+  },
+  {
+   "file": "examples/03_floor_detection/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/floor-detection?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=03-floor-detection-article",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "03-floor-detection-article"
+  },
+  {
+   "file": "examples/03_floor_detection/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/floor-detection?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=03-floor-detection-page",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "03-floor-detection-page"
+  },
+  {
+   "file": "examples/03_floor_detection/README.md",
+   "url": "https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=03-floor-detection-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "03-floor-detection-hardware"
+  },
+  {
+   "file": "examples/03_floor_detection/README.md",
+   "url": "https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=03-floor-detection-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "03-floor-detection-hardware"
+  },
+  {
+   "file": "examples/04_box_measure/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/box-measure?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-article",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "04-box-measure-article"
+  },
+  {
+   "file": "examples/04_box_measure/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/box-measure?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-page",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "04-box-measure-page"
+  },
+  {
+   "file": "examples/04_box_measure/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/floor-detection?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-floor-detection",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "04-box-measure-floor-detection"
+  },
+  {
+   "file": "examples/04_box_measure/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/virtual-ruler?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-virtual-ruler",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "04-box-measure-virtual-ruler"
+  },
+  {
+   "file": "examples/04_box_measure/README.md",
+   "url": "https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "04-box-measure-hardware"
+  },
+  {
+   "file": "examples/04_box_measure/README.md",
+   "url": "https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "04-box-measure-hardware"
+  },
+  {
+   "file": "examples/05_touch_table/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/touch-table?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=05-touch-table-article",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "05-touch-table-article"
+  },
+  {
+   "file": "examples/05_touch_table/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/touch-table?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=05-touch-table-page",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "05-touch-table-page"
+  },
+  {
+   "file": "examples/05_touch_table/README.md",
+   "url": "https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=05-touch-table-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "05-touch-table-hardware"
+  },
+  {
+   "file": "examples/05_touch_table/README.md",
+   "url": "https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=05-touch-table-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "05-touch-table-hardware"
+  },
+  {
+   "file": "examples/06_virtual_fence/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/virtual-fence?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=06-virtual-fence-article",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "06-virtual-fence-article"
+  },
+  {
+   "file": "examples/06_virtual_fence/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/virtual-fence?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=06-virtual-fence-page",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "06-virtual-fence-page"
+  },
+  {
+   "file": "examples/06_virtual_fence/README.md",
+   "url": "https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=06-virtual-fence-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "06-virtual-fence-hardware"
+  },
+  {
+   "file": "examples/06_virtual_fence/README.md",
+   "url": "https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=06-virtual-fence-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "06-virtual-fence-hardware"
+  },
+  {
+   "file": "examples/07_depth_keying/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/depth-keying?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=07-depth-keying-article",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "07-depth-keying-article"
+  },
+  {
+   "file": "examples/07_depth_keying/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/example-projects/depth-keying?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=07-depth-keying-page",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "07-depth-keying-page"
+  },
+  {
+   "file": "examples/07_depth_keying/README.md",
+   "url": "https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=07-depth-keying-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "07-depth-keying-hardware"
+  },
+  {
+   "file": "examples/07_depth_keying/README.md",
+   "url": "https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=07-depth-keying-hardware",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "07-depth-keying-hardware"
+  },
+  {
+   "file": "python/requirements.txt",
+   "url": "https://depz.ai/developers/depth-cameras/sdk?utm_source=examples&utm_medium=docs&utm_campaign=camera-sdk&utm_content=sdk",
+   "utm_source": "examples",
+   "utm_medium": "docs",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "sdk"
+  },
+  {
+   "file": "requirements.txt",
+   "url": "https://depz.ai/developers/depth-cameras/sdk?utm_source=examples&utm_medium=docs&utm_campaign=camera-sdk&utm_content=sdk",
+   "utm_source": "examples",
+   "utm_medium": "docs",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "sdk"
+  }
+ ]
+}

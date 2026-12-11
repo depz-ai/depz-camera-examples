@@ -1,7 +1,7 @@
 # Measure the distance between two points with a depth camera
 
 > **Full article — the physics, the measured numbers, interactive demos:**
-> https://depz.ai/developers/depth-cameras/example-projects/virtual-ruler
+> [depz.ai/developers/depth-cameras/example-projects/virtual-ruler](https://depz.ai/developers/depth-cameras/example-projects/virtual-ruler?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-page)
 
 Click two pixels, get metres. Why measuring across the view beats measuring into it — verified against an A4 sheet: 0.297 m.
 
@@ -9,11 +9,11 @@ Click two pixels, get metres. Why measuring across the view beats measuring into
 
 *Left: the rectified left eye, with the two picked points and the line between them. Right: the same two points on the depth map. The camera says the marks are 1.136 m apart.*
 
-Hardware used: [DEPZ Minima stereo camera](https://depz.ai/product/stereo-camera-minima-wide-lenses) or [DEPZ Varius](https://depz.ai/product/stereo-camera-varius-regular-baseline-wide-lenses).
+Hardware used: [DEPZ Minima stereo camera](https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-hardware) or [DEPZ Varius](https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-hardware).
 
 **Goal:** click two points anywhere in the picture and read the distance between them in metres — then argue with a tape measure.
 
-> [The first depth map](https://depz.ai/developers/depth-cameras/example-projects/first-depth-map) answered how far is that. This project answers how big is that — and that is the difference between a curiosity and a tool.
+> [The first depth map](https://depz.ai/developers/depth-cameras/example-projects/first-depth-map?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-first-depth-map) answered how far is that. This project answers how big is that — and that is the difference between a curiosity and a tool.
 
 ## What you need
 
@@ -62,6 +62,6 @@ def steady(hist: deque) -> np.ndarray | None:
 
 ## The full write-up
 
-This README is only the launch pad. The physics, the measured numbers, every flag and the interactive demos are in the full article: **[Measure the distance between two points with a depth camera](https://depz.ai/developers/depth-cameras/example-projects/virtual-ruler)**.
+This README is only the launch pad. The physics, the measured numbers, every flag and the interactive demos are in the full article: **[Measure the distance between two points with a depth camera](https://depz.ai/developers/depth-cameras/example-projects/virtual-ruler?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=02-virtual-ruler-article)**.
 
 The complete program: [`virtual_ruler.py`](./virtual_ruler.py).

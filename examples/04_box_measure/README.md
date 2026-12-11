@@ -1,7 +1,7 @@
 # Measure box dimensions with a depth camera in Python
 
 > **Full article — the physics, the measured numbers, interactive demos:**
-> https://depz.ai/developers/depth-cameras/example-projects/box-measure
+> [depz.ai/developers/depth-cameras/example-projects/box-measure](https://depz.ai/developers/depth-cameras/example-projects/box-measure?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-page)
 
 Width, depth and height of a parcel — no markers, no clicking corners. Verified: a 27 × 27 × 25 cm box measured to within 3 mm.
 
@@ -9,11 +9,11 @@ Width, depth and height of a parcel — no markers, no clicking corners. Verifie
 
 *The label reads 0.274 × 0.269 × 0.247 m. The tape says 0.27 × 0.27 × 0.25. The wireframe is not a drawing over the picture — its eight corners are real points in space, projected back into the frame.*
 
-Hardware used: [DEPZ Minima stereo camera](https://depz.ai/product/stereo-camera-minima-wide-lenses) or [DEPZ Varius](https://depz.ai/product/stereo-camera-varius-regular-baseline-wide-lenses).
+Hardware used: [DEPZ Minima stereo camera](https://depz.ai/product/stereo-camera-minima?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-hardware) or [DEPZ Varius](https://depz.ai/product/stereo-camera-varius?lens=wide&utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-hardware).
 
 **Goal:** put a parcel on the floor, hover the mouse over it, and read its width, depth and height. No clicking, no markers, no ruler — and then check every one of the three numbers with a ruler.
 
-> This is the [virtual ruler](https://depz.ai/developers/depth-cameras/example-projects/virtual-ruler) and [floor detection](https://depz.ai/developers/depth-cameras/example-projects/floor-detection) collected in one place. Floor detection found the floor; that floor is what makes "height" mean anything. The ruler measured between two points; here the points come from the shape itself instead of from your mouse.
+> This is the [virtual ruler](https://depz.ai/developers/depth-cameras/example-projects/virtual-ruler?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-virtual-ruler) and [floor detection](https://depz.ai/developers/depth-cameras/example-projects/floor-detection?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-floor-detection) collected in one place. Floor detection found the floor; that floor is what makes "height" mean anything. The ruler measured between two points; here the points come from the shape itself instead of from your mouse.
 
 ## What you need
 
@@ -38,6 +38,6 @@ Point the camera down until the floor turns up, move the mouse onto the box, wai
 
 ## The full write-up
 
-This README is only the launch pad. The physics, the measured numbers, every flag and the interactive demos are in the full article: **[Measure box dimensions with a depth camera in Python](https://depz.ai/developers/depth-cameras/example-projects/box-measure)**.
+This README is only the launch pad. The physics, the measured numbers, every flag and the interactive demos are in the full article: **[Measure box dimensions with a depth camera in Python](https://depz.ai/developers/depth-cameras/example-projects/box-measure?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=04-box-measure-article)**.
 
 The complete program: [`box_measure.py`](./box_measure.py).
