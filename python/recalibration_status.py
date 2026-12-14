@@ -28,8 +28,10 @@ def open_source(args):
 def show(st) -> str:
     if not st.available:
         return f"unavailable ({st.code.value if st.code else '-'})"
-    mis = "-" if st.misalignment_px is None else f"{st.misalignment_px:.3f} px"
-    return (f"{st.state.value:<11} grade {st.grade.value:<7} misalignment {mis:<10} "
+    row = "-" if st.row_misalignment_px is None else f"{st.row_misalignment_px:.3f} px"
+    shift = "-" if st.distance_shift_px is None else f"{st.distance_shift_px:+.3f} px"
+    return (f"{st.state.value:<11} shape {st.shape_grade.value:<7} rows {row:<10} "
+            f"distance {st.distance.value:<10} shift {shift:<10} "
             f"points {st.points:<5} measurements {st.measurements} "
             f"corrections {st.corrections_applied}")
 
