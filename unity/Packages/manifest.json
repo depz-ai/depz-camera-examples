@@ -1,5 +1,6 @@
 {
   "dependencies": {
-    "com.depz.camera-sdk": "file:com.depz.camera-sdk-0.6.1.tgz"
+    "com.depz.camera-sdk": "file:com.depz.camera-sdk-0.6.1.tgz",
+    "com.unity.modules.imgui": "1.0.0"
   }
 }
