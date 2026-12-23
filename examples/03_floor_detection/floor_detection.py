@@ -105,17 +105,15 @@ def compose(pkt, plane, cursor: tuple[int, int] | None) -> np.ndarray:
 def device_model() -> tuple[str, str]:
     """The depth model for this device class (0.3.0 has no default model: every
     depth stage names one). Lite Any Stereo V2: M 640x384 (lite-any-stereo-m) on
-    the strong Rockchip NPUs (RK3588 / RK3582 / RK3576), S 480x288 on the weak ones (RK3568 / RK3566 /
-    RK3562), S 320x192 on a Raspberry Pi, S 640x384 on a PC."""
+    the strong Rockchip NPUs (RK3588 / RK3582 / RK3576), S 320x192 on the weak ones (RK3568 / RK3566 /
+    RK3562) and on a Raspberry Pi, S 640x384 on a PC."""
     try:
         soc = Path("/proc/device-tree/compatible").read_bytes().decode("ascii", "replace").lower()
     except OSError:
         soc = ""
     if any(s in soc for s in ("rk3588", "rk3582", "rk3576")):
         return "lite-any-stereo-m", "v2-m-640x384"
-    if any(s in soc for s in ("rk3568", "rk3566", "rk3562")):
-        return "lite-any-stereo", "v2-s-480x288"
-    if "raspberrypi" in soc:
+    if any(s in soc for s in ("rk3568", "rk3566", "rk3562", "raspberrypi")):
         return "lite-any-stereo", "v2-s-320x192"
     return "lite-any-stereo", "v2-s-640x384"
 

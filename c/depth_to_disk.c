@@ -7,8 +7,8 @@
  *                 [--model M] [--variant V] [--engine E]
  *
  * The model is the one for the device class (device_model: Lite Any Stereo V2
- * S 640x384 on a PC, M 640x384 (lite-any-stereo-m) on RK3588 / RK3582 / RK3576, S 480x288 on RK3568 /
- * RK3566 / RK3562, S 320x192 on a Raspberry Pi), downloaded on first use; 0.3.0
+ * S 640x384 on a PC, M 640x384 (lite-any-stereo-m) on RK3588 / RK3582 / RK3576, S 320x192 on RK3568 /
+ * RK3566 / RK3562 and on a Raspberry Pi), downloaded on first use; 0.3.0
  * has no default model. "--model sgbm --variant 360x640" runs the classical
  * matcher (no download, no engine pack). Prints "<n> file(s) written" last and
  * fails when it wrote none. OUT_DIR is created when missing (every level).
@@ -44,9 +44,8 @@ static void device_model(const char **model, const char **variant) {
   for (i = 0; i < n; i++) soc[i] = soc[i] ? soc[i] : ' '; /* NUL-separated names */
   if (strstr(soc, "rk3588") || strstr(soc, "rk3582") || strstr(soc, "rk3576"))
     *model = "lite-any-stereo-m", *variant = "v2-m-640x384";
-  else if (strstr(soc, "rk3568") || strstr(soc, "rk3566") || strstr(soc, "rk3562"))
-    *model = "lite-any-stereo", *variant = "v2-s-480x288";
-  else if (strstr(soc, "raspberrypi"))
+  else if (strstr(soc, "rk3568") || strstr(soc, "rk3566") || strstr(soc, "rk3562") ||
+           strstr(soc, "raspberrypi"))
     *model = "lite-any-stereo", *variant = "v2-s-320x192";
   else
     *model = "lite-any-stereo", *variant = "v2-s-640x384";

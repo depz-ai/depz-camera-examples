@@ -21,15 +21,15 @@ namespace examples {
 
 // The Lite Any Stereo V2 model and variant for this device class (0.3.0 has no default
 // model), from the SoC names in /proc/device-tree/compatible (none on a PC): M 640x384
-// (lite-any-stereo-m) on RK3588 / RK3582 / RK3576, S 480x288 on RK3568 / RK3566 / RK3562,
-// S 320x192 on a Raspberry Pi, S 640x384 on a PC.
+// (lite-any-stereo-m) on RK3588 / RK3582 / RK3576, S 320x192 on RK3568 / RK3566 / RK3562
+// and on a Raspberry Pi, S 640x384 on a PC.
 inline std::pair<std::string, std::string> device_model() {
   std::ifstream f("/proc/device-tree/compatible", std::ios::binary);
   std::string soc((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
   auto has = [&](const char *s) { return soc.find(s) != std::string::npos; };
   if (has("rk3588") || has("rk3582") || has("rk3576")) return {"lite-any-stereo-m", "v2-m-640x384"};
-  if (has("rk3568") || has("rk3566") || has("rk3562")) return {"lite-any-stereo", "v2-s-480x288"};
-  if (has("raspberrypi")) return {"lite-any-stereo", "v2-s-320x192"};
+  if (has("rk3568") || has("rk3566") || has("rk3562") || has("raspberrypi"))
+    return {"lite-any-stereo", "v2-s-320x192"};
   return {"lite-any-stereo", "v2-s-640x384"};
 }
 

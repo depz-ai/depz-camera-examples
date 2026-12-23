@@ -30,7 +30,7 @@ continuous recalibration, the correction stored in the camera.
 
 Every depth stage names its model (the SDK has no default model): the one for
 the device class, Lite Any Stereo V2 (`lite-any-stereo`) `v2-s-640x384` on a PC,
-`lite-any-stereo-m` `v2-m-640x384` on RK3588 / RK3582 / RK3576, `v2-s-480x288` on RK3568 / RK3566 /
-RK3562, `v2-s-320x192` on a Raspberry Pi; it is downloaded on first use.
+`lite-any-stereo-m` `v2-m-640x384` on RK3588 / RK3582 / RK3576, `v2-s-320x192` on RK3568 / RK3566 /
+RK3562 and on a Raspberry Pi; it is downloaded on first use.
 `--model sgbm --variant 360x640` runs the classical matcher (no download, no
 engine).
