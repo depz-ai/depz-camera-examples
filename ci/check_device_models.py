@@ -28,6 +28,7 @@ CLASSES = {
     "RK3566": b"radxa,zero3\0rockchip,rk3566\0",
     "RK3562": b"rockchip,rk3562-evb\0rockchip,rk3562\0",
     "Raspberry Pi 5": b"raspberrypi,5-model-b\0brcm,bcm2712\0",
+    "VENTUNO Q": b"arduino,monza\0qcom,monaco-monza\0qcom,qcs8300\0",
 }
 
 

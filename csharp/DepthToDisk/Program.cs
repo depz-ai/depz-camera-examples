@@ -89,8 +89,8 @@ static void WritePfm(string path, ImageView image)
 
 // The Lite Any Stereo V2 model and variant for this device class, from the SoC names in
 // /proc/device-tree/compatible (none on a PC): M 640x384 (lite-any-stereo-m) on RK3588 /
-// RK3582 / RK3576, S 320x192 on RK3568 / RK3566 / RK3562 and on a Raspberry Pi,
-// S 640x384 on a PC.
+// RK3582 / RK3576, S 320x192 on RK3568 / RK3566 / RK3562, on a Raspberry Pi and on a
+// VENTUNO Q, S 640x384 on a PC.
 static (string Model, string Variant) DeviceModel()
 {
     string soc;
@@ -98,6 +98,6 @@ static (string Model, string Variant) DeviceModel()
     catch (Exception) { soc = ""; }
     bool Has(params string[] names) => names.Any(soc.Contains);
     if (Has("rk3588", "rk3582", "rk3576")) return ("lite-any-stereo-m", "v2-m-640x384");
-    if (Has("rk3568", "rk3566", "rk3562", "raspberrypi")) return ("lite-any-stereo", "v2-s-320x192");
+    if (Has("rk3568", "rk3566", "rk3562", "raspberrypi", "arduino,monza")) return ("lite-any-stereo", "v2-s-320x192");
     return ("lite-any-stereo", "v2-s-640x384");
 }

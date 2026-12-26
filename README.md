@@ -76,7 +76,10 @@ Unity package and its sample scene (live depth into a texture).
 Every depth stage names its model (the SDK has no default model): the one for
 the device class, Lite Any Stereo V2 (`lite-any-stereo`) `v2-s-640x384` on a PC,
 `lite-any-stereo-m` `v2-m-640x384` on RK3588 / RK3582 / RK3576, `v2-s-320x192` on RK3568 / RK3566 /
-RK3562 and on a Raspberry Pi; it is downloaded on first use.
+RK3562, on a Raspberry Pi and on a VENTUNO Q; it is downloaded on first use.
+On an NVIDIA Jetson with the TensorRT engine installed, `v2-s-1280x736` is the SDK's default:
+set it in the example's code, or with `--model lite-any-stereo --variant v2-s-1280x736` where
+the example has `--model`.
 `--model sgbm --variant 360x640` runs the classical matcher (no download, no
 engine).
 
