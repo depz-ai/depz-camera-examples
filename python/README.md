@@ -2,7 +2,7 @@
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r python/requirements.txt       # the SDK 0.6.1 with the CPU engine
+.venv/bin/pip install -r python/requirements.txt       # the SDK 0.7.0 with the CPU engine
 .venv/bin/python python/open_frames.py                 # the sample recording
 .venv/bin/python python/open_frames.py --camera        # the first usable camera
 ```
@@ -11,6 +11,7 @@ python3 -m venv .venv
 |---|---|---|
 | `list_cameras.py` | `python python/list_cameras.py` | each camera, its state and modes; `<n> camera(s)` |
 | `open_frames.py` | `... [--camera [SERIAL]] [--recording PATH] [--frames N]` | frame number, rectified size, exposure time |
+| `robot_exposure.py` | `... [--camera [SERIAL]] [--frames N]` | the exposure and gain of every frame, with short exposures for motion |
 | `depth_to_disk.py` | `... OUT_DIR [--model M --variant V --engine E]` | a PFM file per frame, the centre distance |
 | `replay_recording.py` | `... [PATH]` | who recorded it, the frame count |
 | `record_replay.py` | `... OUT.mkv [--camera]` | the recording's result, the frames replayed |
@@ -22,6 +23,10 @@ python3 -m venv .venv
 Every script that takes frames accepts `--camera` (the first usable camera) or
 `--camera SERIAL`; without it, it replays `--recording` (default:
 `data/sample_stereo.mkv`). Each one exits with 1 when it got no frame.
+
+`robot_exposure.py` sets the SDK's automatic exposure for a moving camera. That automatic
+runs on Linux with a Varius, a Minima or a Clarity; elsewhere the camera keeps its own, and
+the script says which settings were not applied.
 
 `recalibration_status.py` keeps the correction in memory (`persist=False`):
 it never writes to the camera. A program of your own that leaves the

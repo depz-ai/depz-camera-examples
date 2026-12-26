@@ -42,8 +42,9 @@ struct Args {
   bool ok = true;
 };
 
-inline Args parse(int argc, char **argv) {
+inline Args parse(int argc, char **argv, int frames = 10) {
   Args a;
+  a.frames = frames;
   for (int i = 1; i < argc; i++) {
     std::string k = argv[i];
     auto value = [&]() -> std::string { return i + 1 < argc ? argv[++i] : (a.ok = false, ""); };

@@ -1,6 +1,6 @@
 # Builds the C (c/) and C++ (cpp/) examples against an installed DEPZ SDK:
 #
-#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.6.1-<platform>
+#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.7.0-<platform>
 #   cmake --build build
 #   ctest --test-dir build        # every example on the sample recording
 cmake_minimum_required(VERSION 3.21)  # $<TARGET_RUNTIME_DLLS> (Windows)
@@ -25,3 +25,4 @@ foreach(suffix "" "_cpp")
   add_test(NAME ${lang}.replay_recording COMMAND replay_recording${suffix})
   add_test(NAME ${lang}.depth_to_disk COMMAND depth_to_disk${suffix} "${out}/${lang}" --frames 3)
 endforeach()
+add_test(NAME cpp.robot_exposure COMMAND robot_exposure_cpp)  # C++ only
