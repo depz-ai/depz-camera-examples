@@ -72,4 +72,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except KeyboardInterrupt:                        # Ctrl-C: `with` has closed the camera already
+        raise SystemExit(130) from None
