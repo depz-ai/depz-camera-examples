@@ -1,6 +1,8 @@
 // A camera on a robot: short exposures, so that motion does not smear the picture.
 // Writes the ready set EXPOSURE_LOW_BLUR and prints the exposure and the gain of
-// every frame. The first frames still show the exposure from before the set.
+// every frame. The first frames still show the exposure from before the set; where one
+// or two frames may have either value, FrameTiming's exposure_uncertainty_ns says how far
+// it may be off.
 //
 //   robot_exposure_cpp [--camera [SERIAL]] [--recording PATH] [--frames N]
 //

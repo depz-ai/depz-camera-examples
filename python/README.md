@@ -2,7 +2,7 @@
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r python/requirements.txt       # the SDK 0.7.1 with the CPU engine
+.venv/bin/pip install -r python/requirements.txt       # the SDK 0.7.2 with the CPU engine
 .venv/bin/python python/open_frames.py                 # the sample recording
 .venv/bin/python python/open_frames.py --camera        # the first usable camera
 ```
@@ -34,11 +34,12 @@ it never writes to the camera. A program of your own that leaves the
 continuous recalibration, the correction stored in the camera.
 
 Every depth stage names its model (the SDK has no default model): the one for
-the device class, Lite Any Stereo V2 (`lite-any-stereo`) `v2-s-640x384` on a PC,
+the device class, Lite Any Stereo V2 (`lite-any-stereo`) `v2-s-640x384` on a PC
+and on an NVIDIA Jetson (the SDK's default there since 0.7.2),
 `lite-any-stereo-m` `v2-m-640x384` on RK3588 / RK3582 / RK3576, `v2-s-320x192` on RK3568 / RK3566 /
 RK3562, on a Raspberry Pi and on a VENTUNO Q; it is downloaded on first use.
-On an NVIDIA Jetson with the TensorRT engine installed, `v2-s-1280x736` is the SDK's default:
-set it in the example's code, or with `--model lite-any-stereo --variant v2-s-1280x736` where
-the example has `--model`.
+On a Jetson with the TensorRT engine, `v2-s-1280x736` sees distant scenes finer, at a third of the
+speed and from twice the distance: set it in the example's code, or with
+`--model lite-any-stereo --variant v2-s-1280x736` where the example has `--model`.
 `--model sgbm --variant 360x640` runs the classical matcher (no download, no
 engine).

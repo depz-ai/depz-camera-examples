@@ -1,7 +1,7 @@
 # DEPZ Camera Examples — hands-on example projects for DEPZ stereo depth cameras
 
 Seven small, self-contained example projects for the [DEPZ](https://depz.ai/developers/depth-cameras/sdk?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=intro)
-stereo depth cameras, and [short SDK examples](#sdk-examples-070-python-c-c-c) in
+stereo depth cameras, and [short SDK examples](#sdk-examples-072-python-c-c-c) in
 Python, C, C++ and C#. Each example project is a single Python file, runs in
 about ten minutes on a desk, and ends in a number you can check with a tape measure.
 
@@ -11,9 +11,9 @@ including where the camera reads short — is written down in each project’s f
 
 **Web versions with interactive demos and the full write-ups:** [depz.ai/developers/depth-cameras/example-projects](https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=article)
 
-These examples are for SDK 0.7.1. The default branch `main` follows the current release; each release has its own
-branch (`v0.7.1`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
-`git clone --branch v0.7.1 https://github.com/depz-ai/depz-camera-examples.git`.
+These examples are for SDK 0.7.2. The default branch `main` follows the current release; each release has its own
+branch (`v0.7.2`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
+`git clone --branch v0.7.2 https://github.com/depz-ai/depz-camera-examples.git`.
 
 ## Languages
 
@@ -50,7 +50,7 @@ to fit a standing person into a room-sized frame, and bone lengths are not
 something a tape measure can settle — so the example project could not keep the promise the
 rest of the series makes.
 
-## SDK examples (0.7.1): Python, C, C++, C#
+## SDK examples (0.7.2): Python, C, C++, C#
 
 Short programs, one task each, the same task in every language. Each one runs
 without a camera on the sample recording in [`data/`](data/) (one second of a
@@ -75,12 +75,13 @@ How to build and run them: [python/](python/), [c/](c/), [cpp/](cpp/),
 Unity package and its sample scene (live depth into a texture). 
 
 Every depth stage names its model (the SDK has no default model): the one for
-the device class, Lite Any Stereo V2 (`lite-any-stereo`) `v2-s-640x384` on a PC,
+the device class, Lite Any Stereo V2 (`lite-any-stereo`) `v2-s-640x384` on a PC
+and on an NVIDIA Jetson (the SDK's default there since 0.7.2),
 `lite-any-stereo-m` `v2-m-640x384` on RK3588 / RK3582 / RK3576, `v2-s-320x192` on RK3568 / RK3566 /
 RK3562, on a Raspberry Pi and on a VENTUNO Q; it is downloaded on first use.
-On an NVIDIA Jetson with the TensorRT engine installed, `v2-s-1280x736` is the SDK's default:
-set it in the example's code, or with `--model lite-any-stereo --variant v2-s-1280x736` where
-the example has `--model`.
+On a Jetson with the TensorRT engine, `v2-s-1280x736` sees distant scenes finer, at a third of the
+speed and from twice the distance: set it in the example's code, or with
+`--model lite-any-stereo --variant v2-s-1280x736` where the example has `--model`.
 `--model sgbm --variant 360x640` runs the classical matcher (no download, no
 engine).
 
@@ -91,8 +92,8 @@ engine).
   example project runs on a recording: `python examples/01_first_depth_map/first_depth_map.py session.mkv`.
 - Python 3.10 or newer.
 - Windows 10+ (x64), Linux (x86_64 or ARM64, glibc 2.28+) or macOS 15+ on
-  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.7.1.
-  Jetson: preview, not fully verified in 0.7.1. The SDK itself also runs on Windows 11 ARM64, but these
+  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.7.2.
+  Jetson: preview, not fully verified in 0.7.2. The SDK itself also runs on Windows 11 ARM64, but these
   example projects have not been tried there: `requirements.txt` asks for
   `opencv-python` (the examples draw their windows with it), and PyPI has no
   wheel of it for that platform.
@@ -133,8 +134,8 @@ Example project 5 needs MediaPipe, which has to be installed separately — see
 
 [`.github/workflows/examples.yml`](.github/workflows/examples.yml) runs every
 example of every language on the sample recording against one SDK version, on
-Linux, Windows and macOS (macOS: preview, not fully verified in 0.7.1;
-`gh workflow run examples.yml -f version=0.7.1`).
+Linux, Windows and macOS (macOS: preview, not fully verified in 0.7.2;
+`gh workflow run examples.yml -f version=0.7.2`).
 `ci/run_all.sh python | native PREFIX | csharp VERSION` does the same on your
 machine.
 
