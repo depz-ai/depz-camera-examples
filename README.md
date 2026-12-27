@@ -1,7 +1,7 @@
 # DEPZ Camera Examples — hands-on example projects for DEPZ stereo depth cameras
 
 Seven small, self-contained example projects for the [DEPZ](https://depz.ai/developers/depth-cameras/sdk?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=intro)
-stereo depth cameras, and [short SDK examples](#sdk-examples-061-python-c-c-c) in
+stereo depth cameras, and [short SDK examples](#sdk-examples-070-python-c-c-c) in
 Python, C, C++ and C#. Each example project is a single Python file, runs in
 about ten minutes on a desk, and ends in a number you can check with a tape measure.
 
@@ -11,17 +11,17 @@ including where the camera reads short — is written down in each project’s f
 
 **Web versions with interactive demos and the full write-ups:** [depz.ai/developers/depth-cameras/example-projects](https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=article)
 
-These examples are for SDK 0.6.1. The default branch `main` follows the current release; each release has its own
-branch (`v0.6.1`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
-`git clone --branch v0.6.1 https://github.com/depz-ai/depz-camera-examples.git`.
+These examples are for SDK 0.7.0. The default branch `main` follows the current release; each release has its own
+branch (`v0.7.0`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
+`git clone --branch v0.7.0 https://github.com/depz-ai/depz-camera-examples.git`.
 
 ## Languages
 
 | Language | Examples here |
 |---|---|
-| Python | the seven example projects and nine short SDK examples |
+| Python | the seven example projects and ten short SDK examples |
 | C | four short SDK examples ([c/](c/)) |
-| C++ | four short SDK examples ([cpp/](cpp/)) |
+| C++ | five short SDK examples ([cpp/](cpp/)) |
 | C# | four short SDK examples ([csharp/](csharp/)) |
 | Unity | a minimal project with the SDK's sample scene ([unity/](unity/)) |
 | Rust, Java, TypeScript / Node.js | none here yet: each language's [SDK docs](https://depz.ai/developers/depth-cameras/docs?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=docs) carry a first program |
@@ -50,7 +50,7 @@ to fit a standing person into a room-sized frame, and bone lengths are not
 something a tape measure can settle — so the example project could not keep the promise the
 rest of the series makes.
 
-## SDK examples (0.6.1): Python, C, C++, C#
+## SDK examples (0.7.0): Python, C, C++, C#
 
 Short programs, one task each, the same task in every language. Each one runs
 without a camera on the sample recording in [`data/`](data/) (one second of a
@@ -63,6 +63,7 @@ DEPZ Varius, 24 stereo frames), and on a live camera with `--camera` (or
 | open + frames | a pipeline without stages: rectified frames, their numbers and exposure times | [open_frames.py](python/open_frames.py) | [open_frames.c](c/open_frames.c) | [open_frames.cpp](cpp/open_frames.cpp) | [OpenFrames](csharp/OpenFrames/Program.cs) |
 | depth to disk | the depth stage; every frame's depth as a PFM file | [depth_to_disk.py](python/depth_to_disk.py) | [depth_to_disk.c](c/depth_to_disk.c) | [depth_to_disk.cpp](cpp/depth_to_disk.cpp) | [DepthToDisk](csharp/DepthToDisk/Program.cs) |
 | replay a recording | an .mkv as a source: who recorded it, every raw frame to the end | [replay_recording.py](python/replay_recording.py) | [replay_recording.c](c/replay_recording.c) | [replay_recording.cpp](cpp/replay_recording.cpp) | [ReplayRecording](csharp/ReplayRecording/Program.cs) |
+| camera on a robot | short exposures against motion blur; every frame's exposure and gain. Linux with a Varius, Minima or Clarity; elsewhere the camera keeps its own automatic | [robot_exposure.py](python/robot_exposure.py) | | [robot_exposure.cpp](cpp/robot_exposure.cpp) | |
 | record, then replay | record what the source delivers into a new .mkv, replay it | [record_replay.py](python/record_replay.py) | | | |
 | point cloud to PLY | one frame's point cloud, coloured, for MeshLab / CloudCompare / Open3D | [point_cloud_ply.py](python/point_cloud_ply.py) | | | |
 | read the calibration | lens model, eye size, baseline, focal length; the calibration JSON | [calibration_read.py](python/calibration_read.py) | | | |
@@ -90,8 +91,8 @@ engine).
   example project runs on a recording: `python examples/01_first_depth_map/first_depth_map.py session.mkv`.
 - Python 3.10 or newer.
 - Windows 10+ (x64), Linux (x86_64 or ARM64, glibc 2.28+) or macOS 15+ on
-  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.6.1.
-  Jetson: preview, not fully verified in 0.6.1. The SDK itself also runs on Windows 11 ARM64, but these
+  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.7.0.
+  Jetson: preview, not fully verified in 0.7.0. The SDK itself also runs on Windows 11 ARM64, but these
   example projects have not been tried there: `requirements.txt` asks for
   `opencv-python` (the examples draw their windows with it), and PyPI has no
   wheel of it for that platform.
@@ -132,8 +133,8 @@ Example project 5 needs MediaPipe, which has to be installed separately — see
 
 [`.github/workflows/examples.yml`](.github/workflows/examples.yml) runs every
 example of every language on the sample recording against one SDK version, on
-Linux, Windows and macOS (macOS: preview, not fully verified in 0.6.1;
-`gh workflow run examples.yml -f version=0.6.1`).
+Linux, Windows and macOS (macOS: preview, not fully verified in 0.7.0;
+`gh workflow run examples.yml -f version=0.7.0`).
 `ci/run_all.sh python | native PREFIX | csharp VERSION` does the same on your
 machine.
 

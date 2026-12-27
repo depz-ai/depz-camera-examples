@@ -5,17 +5,25 @@ handles and one exception type, `depz::DepzError` (code, message, details).
 No C function is called directly: cameras (`depz::scan_cameras`,
 `depz::find_camera(ctx, serial).source()`), recordings (`depz::mkv_source`),
 pipelines and the depth stage are all `depz.hpp`'s. `common.hpp` holds the
-command line and the choice of source the four programs share.
+command line and the choice of source the five programs share.
 
 Built together with the C examples from the repository's root (see
 [../c/README.md](../c/README.md)); the programs are `build/cpp/<name>_cpp`
-and take the same arguments as the C ones:
+and take the same arguments as the C ones (`robot_exposure_cpp`: those of `open_frames`):
 
 ```bash
-cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.6.1-linux-x86_64
+cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.7.0-linux-x86_64
 cmake --build build
 ./build/cpp/depth_to_disk_cpp out --frames 5
 ```
+
+## A camera on a robot
+
+`robot_exposure_cpp --camera` asks for short exposures (the ready set
+`depz::EXPOSURE_LOW_BLUR`) and prints the exposure and gain of every frame. This automatic
+exposure runs on Linux with a Varius, a Minima or a Clarity; elsewhere the camera keeps its
+own, and the program says which settings were not applied. Always stop the pipeline (or close
+the source) at the end: the camera then gets back the settings it had.
 
 ## Neural models: the engine pack
 

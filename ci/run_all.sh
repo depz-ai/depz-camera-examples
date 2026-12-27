@@ -50,6 +50,7 @@ case "${1:-}" in
     run ci/check_device_models     $py "$here/ci/check_device_models.py"
     run python/models_engines      $py "$here/python/models_engines.py"
     run python/open_frames         $py "$here/python/open_frames.py" --frames 10
+    run python/robot_exposure      $py "$here/python/robot_exposure.py"
     run python/replay_recording    $py "$here/python/replay_recording.py"
     run python/calibration_read    $py "$here/python/calibration_read.py" --json "$out/calibration.json"
     run python/depth_to_disk       $py "$here/python/depth_to_disk.py" "$out/depth" --frames 3
@@ -76,6 +77,7 @@ case "${1:-}" in
         run "$lang/$t" ctest --test-dir "$out/build" -C Release --output-on-failure -R "^$lang\\.$t\$"
       done
     done
+    run cpp/robot_exposure ctest --test-dir "$out/build" -C Release --output-on-failure -R '^cpp\.robot_exposure$'
     ;;
   csharp)
     version="${2:?usage: ci/run_all.sh csharp VERSION}"
