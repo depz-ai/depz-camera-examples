@@ -10,3 +10,9 @@ CLAUDE.md
 PLAN.md
 !data/sample_stereo.mkv
 out/
+
+node_modules/
+web/dist/
+.DS_Store
+xcuserdata/
+ios/DepzCameraSdk/

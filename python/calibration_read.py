@@ -1,5 +1,6 @@
-"""Read a calibration: the one a camera carries (read from the camera; the
-SDK never writes it here) or the one a recording was made with. Prints its
+"""Read a calibration: a camera's (the SDK takes it from the camera, from this
+computer's copy or from depz.ai, and says which; nothing is written into the
+camera here) or the one a recording was made with. Prints its
 lens model, eye size, baseline and focal length, and saves the SDK's
 calibration JSON, which Calibration.from_json reads back.
 

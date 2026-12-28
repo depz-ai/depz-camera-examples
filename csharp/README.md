@@ -5,9 +5,9 @@ libraries of every platform). The version is a build property:
 
 ```bash
 cd csharp
-dotnet run --project OpenFrames -p:DepzSdkVersion=0.7.5
-dotnet run --project OpenFrames -p:DepzSdkVersion=0.7.5 -- --camera
-dotnet run --project DepthToDisk -p:DepzSdkVersion=0.7.5 -- out --frames 5
+dotnet run --project OpenFrames -p:DepzSdkVersion=0.8.0
+dotnet run --project OpenFrames -p:DepzSdkVersion=0.8.0 -- --camera
+dotnet run --project DepthToDisk -p:DepzSdkVersion=0.8.0 -- out --frames 5
 ```
 
 A package that is not on nuget.org (a release candidate from the SDK's GitHub

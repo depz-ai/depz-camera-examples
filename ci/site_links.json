@@ -304,6 +304,14 @@
    "utm_content": "07-depth-keying-hardware"
   },
   {
+   "file": "ios/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/docs/ios?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=ios-docs",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "ios-docs"
+  },
+  {
    "file": "python/requirements.txt",
    "url": "https://depz.ai/developers/depth-cameras/sdk?utm_source=examples&utm_medium=docs&utm_campaign=camera-sdk&utm_content=sdk",
    "utm_source": "examples",
@@ -318,6 +326,22 @@
    "utm_medium": "docs",
    "utm_campaign": "camera-sdk",
    "utm_content": "sdk"
+  },
+  {
+   "file": "web/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/docs/web?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=web-docs",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "web-docs"
+  },
+  {
+   "file": "web/README.md",
+   "url": "https://depz.ai/developers/depth-cameras/viewer?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=web-example",
+   "utm_source": "github",
+   "utm_medium": "readme",
+   "utm_campaign": "camera-sdk",
+   "utm_content": "web-example"
   }
  ]
 }

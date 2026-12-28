@@ -2,12 +2,13 @@ name: Examples
 
 # Runs every example against one released (or pre-released) DEPZ camera SDK, on the
 # sample recording: no camera. Started by hand for a version, e.g. after the SDK's
-# release run:   gh workflow run examples.yml -f version=0.7.5rc1
+# release run:   gh workflow run examples.yml -f version=0.8.0rc1
 #
 #   Python   the wheels from PyPI (pip install depz-camera-sdk[cpu]==VERSION), or with
 #            from=github-release from the SDK's GitHub release (a pre-release not on PyPI)
 #   C, C++   the native archive of the SDK's GitHub release (depz-sdk-native-VERSION-PLATFORM)
 #   C#       Depz.Camera.Sdk from nuget.org, or the .nupkg of the SDK's GitHub release
+#   Web      @depz/camera-sdk-web from npm: the page is type-checked and built, not opened
 #   Unity    com.depz.camera-sdk-SEMVER.tgz of the SDK's GitHub release, in batchmode (GameCI);
 #            needs the Unity licence secrets. Without them the unity job is skipped (grey, a
 #            warning in the run summary), and with release=true the run fails instead:
@@ -171,6 +172,19 @@ jobs:
       - if: matrix.platform != 'linux-x86_64'
         run: echo "DEPZ_ENGINES_FROM=$PWD/packs/engines-cpu-${{ matrix.platform }}.tar" >> "$GITHUB_ENV"
       - run: ci/run_all.sh csharp "$NUGET_VERSION"
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The SDK version (given, or the examples' pin)
+        run: bash ci/sdk_version.sh >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - working-directory: web
+        run: |
+          npm install --no-save "@depz/camera-sdk-web@$VERSION"
+          npm run build
 
   # The Unity project (unity/): the package's sample scene opens and the SDK replays the sample
   # recording, in batchmode (GameCI). It needs a Unity licence as repository secrets

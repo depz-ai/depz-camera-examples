@@ -3,7 +3,7 @@
 # (append them to $GITHUB_ENV). A version given by hand (the VERSION variable, from
 # workflow_dispatch) wins; otherwise it is the pin of python/requirements.txt, and every other
 # place that names the version must agree with it (requirements.txt, csharp/Directory.Build.props,
-# unity/Packages/manifest.json): a pin bumped in one place only fails here.
+# unity/Packages/manifest.json, web/package.json): a pin bumped in one place only fails here.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 pin=$(sed -n 's/^depz-camera-sdk\[[^]]*\]==\([0-9][0-9a-z.]*\).*/\1/p' "$here/python/requirements.txt")
@@ -15,6 +15,7 @@ check() {  # check FILE TEXT: FILE must name TEXT
 check requirements.txt "==$pin"
 check csharp/Directory.Build.props ">$pin</DepzSdkVersion>"
 check unity/Packages/manifest.json "com.depz.camera-sdk-$pin.tgz"
+check web/package.json "\"@depz/camera-sdk-web\": \"$pin\""
 [ "$bad" = 0 ] || exit 1
 v="${VERSION:-$pin}"
 echo "VERSION=$v"

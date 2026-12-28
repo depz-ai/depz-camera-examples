@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>DEPZ camera: depth in a web page</title>
+    <style>
+      body { font: 16px system-ui, sans-serif; margin: 1rem; }
+      canvas { background: #111; max-width: 100%; }
+      .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Depth in a web page</h1>
+    <div class="row">
+      <button id="camera">Connect a camera</button>
+      <button id="sample">Play the sample recording</button>
+      <label>Your recording (.mkv) <input id="file" type="file" accept=".mkv" /></label>
+      <label>Depth runs on
+        <select id="engine">
+          <option value="webgpu">the graphics card</option>
+          <option value="wasm">the processor</option>
+        </select>
+      </label>
+      <button id="stop">Stop</button>
+    </div>
+    <p id="status" role="status">Connect a camera or play a recording. Everything is computed in this page.</p>
+    <div class="row">
+      <canvas id="left" width="640" height="360"></canvas>
+      <canvas id="depth" width="640" height="360"></canvas>
+    </div>
+    <p>Move the mouse over the depth map to read a distance: <b id="distance">-</b></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
