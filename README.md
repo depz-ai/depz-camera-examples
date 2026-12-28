@@ -15,15 +15,18 @@ These examples are for SDK 0.8.0. The default branch `main` follows the current 
 branch (`v0.8.0`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
 `git clone --branch v0.8.0 https://github.com/depz-ai/depz-camera-examples.git`.
 
-**A DEPZ Varius needs firmware 4 or newer with this SDK, a Varius V firmware 5 (new in 0.7.5; it brings 60 frames per
-second) and a Minima firmware 3 or newer.** A camera
+**A DEPZ Varius needs firmware 6 or newer with this SDK, a Varius V firmware 7 or newer (both new in 0.8.0) and a
+Minima firmware 3 or newer.** A camera
 with an older firmware does not open (`legacy_camera`; [list_cameras.py](python/list_cameras.py) shows it) until it
 is updated, once: in the DEPZ viewer with **Update** (since 0.7.4 also in its Android app, tried there with a Minima
 only so far), or without the viewer by
 `pip install -U depz-camera-tools` and `python -m depz_camera_tools.update_firmware`, with every program that uses
 the camera stopped. It takes about half a minute (do not unplug the camera) and keeps the calibration. Recordings
-made with an older firmware still play. A camera that cannot be updated now works with the branch `v0.7.2`,
-a Varius V with firmware 3 with `v0.7.4`.
+made with an older firmware still play. A camera that cannot be updated now works with an older branch: `v0.7.5`
+(a Varius with firmware 4, a Varius V with 5), `v0.7.4` (a Varius V with 3) or `v0.7.2`.
+
+At the start of a stream (the first 0.4 to 0.9 seconds at 30 frames per second, longer in little light) the pictures of a
+Varius with firmware 6 and a Varius V with 7 can carry a black and white line in their top one to three rows.
 
 ## Languages
 
