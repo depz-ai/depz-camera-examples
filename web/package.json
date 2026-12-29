@@ -8,6 +8,6 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
-  "dependencies": { "@depz/camera-sdk-web": "0.8.3" },
+  "dependencies": { "@depz/camera-sdk-web": "0.8.4" },
   "devDependencies": { "typescript": "^5.8.3", "vite": "^7.3.1" }
 }
