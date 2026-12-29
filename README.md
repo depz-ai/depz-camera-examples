@@ -11,12 +11,12 @@ including where the camera reads short — is written down in each project’s f
 
 **Web versions with interactive demos and the full write-ups:** [depz.ai/developers/depth-cameras/example-projects](https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=article)
 
-These examples are for SDK 0.8.2. The default branch `main` follows the current release; each release has its own
-branch (`v0.8.2`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
-`git clone --branch v0.8.2 https://github.com/depz-ai/depz-camera-examples.git`.
+These examples are for SDK 0.8.3. The default branch `main` follows the current release; each release has its own
+branch (`v0.8.3`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
+`git clone --branch v0.8.3 https://github.com/depz-ai/depz-camera-examples.git`.
 
-**A DEPZ Clarity needs a firmware update for this SDK: firmware 2 or newer (new in 0.8.2). A Varius needs firmware 8 or
-newer, a Varius V 7 or newer and a Minima 3 or newer, as with 0.8.1.** A camera
+**This SDK needs the same camera firmware as 0.8.2: a Clarity 2 or newer, a Varius 8 or newer, a Varius V 7 or newer and a
+Minima 3 or newer.** A camera
 with an older firmware does not open (`legacy_camera`; [list_cameras.py](python/list_cameras.py) shows it) until it
 is updated, once: in the DEPZ viewer with **Update** (since 0.7.4 also in its Android app, tried there with a Minima
 only so far), or without the viewer by
@@ -66,7 +66,7 @@ to fit a standing person into a room-sized frame, and bone lengths are not
 something a tape measure can settle — so the example project could not keep the promise the
 rest of the series makes.
 
-## SDK examples (0.8.2): Python, C, C++, C#
+## SDK examples (0.8.3): Python, C, C++, C#
 
 Short programs, one task each, the same task in every language. Each one runs
 without a camera on the sample recording in [`data/`](data/) (one second of a
@@ -108,8 +108,8 @@ engine).
   example project runs on a recording: `python examples/01_first_depth_map/first_depth_map.py session.mkv`.
 - Python 3.10 or newer.
 - Windows 10+ (x64), Linux (x86_64 or ARM64, glibc 2.28+) or macOS 15+ on
-  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.8.2.
-  Jetson: preview, not fully verified in 0.8.2. The SDK itself also runs on Windows 11 ARM64, but these
+  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.8.3.
+  Jetson: preview, not fully verified in 0.8.3. The SDK itself also runs on Windows 11 ARM64, but these
   example projects have not been tried there: `requirements.txt` asks for
   `opencv-python` (the examples draw their windows with it), and PyPI has no
   wheel of it for that platform.
@@ -150,8 +150,8 @@ Example project 5 needs MediaPipe, which has to be installed separately — see
 
 [`.github/workflows/examples.yml`](.github/workflows/examples.yml) runs every
 example of Python, C, C++ and C# on the sample recording against one SDK version, on
-Linux, Windows and macOS, and builds the web page (macOS: preview, not fully verified in 0.8.2;
-`gh workflow run examples.yml -f version=0.8.2`).
+Linux, Windows and macOS, and builds the web page (macOS: preview, not fully verified in 0.8.3;
+`gh workflow run examples.yml -f version=0.8.3`).
 `ci/run_all.sh python | native PREFIX | csharp VERSION` does the same on your
 machine.
 
