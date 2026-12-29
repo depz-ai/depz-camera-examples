@@ -1,7 +1,7 @@
-# The DEPZ camera SDK 0.8.1 with the ONNX Runtime CPU engine. For a GPU or another
+# The DEPZ camera SDK 0.8.2 with the ONNX Runtime CPU engine. For a GPU or another
 # accelerator use one of the SDK's other extras instead of "cpu" (the install selector
 # at https://depz.ai/developers/depth-cameras/sdk?utm_source=examples&utm_medium=docs&utm_campaign=camera-sdk&utm_content=sdk lists them). The classical matcher
 # (`--model sgbm`) needs no extra at all.
-depz-camera-sdk[cpu]==0.8.1
+depz-camera-sdk[cpu]==0.8.2
 
 -r requirements-examples.txt
