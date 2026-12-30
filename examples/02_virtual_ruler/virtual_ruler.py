@@ -114,10 +114,10 @@ def main() -> None:
     print("Starting the pipeline (the first run downloads a ~21 MB model)...")
     pipe = open_pipeline(cloud=True)
     pipe.start()
-    first = pipe.get(timeout=20.0)          # the model warms up on frame one
-    if first is None:
+    pkt = pipe.get(timeout=20.0)            # the model warms up on frame one
+    if pkt is None:
         raise SystemExit(f"no frames from the camera: {pipe.last_error or ''}")
-    h, w = first.depth.shape
+    h, w = pkt.depth.shape
 
     def on_mouse(event, x, y, flags, param):
         if event == cv2.EVENT_LBUTTONDOWN:
@@ -127,11 +127,6 @@ def main() -> None:
     cv2.setMouseCallback("virtual_ruler", on_mouse)
     try:
         while True:
-            pkt = pipe.get(timeout=5.0)
-            if pkt is None:                  # camera died, don't hang
-                print("no frames for 5 s — camera unplugged, or another"
-                      " program is holding it?", pipe.last_error or "")
-                break
             follow(pkt.point_cloud)
             cv2.imshow("virtual_ruler", compose(pkt))
             key = cv2.waitKey(1) & 0xFF
@@ -144,6 +139,11 @@ def main() -> None:
                 out = Path(__file__).parent / f"screenshot_{int(time.time())}.png"
                 cv2.imwrite(str(out), compose(pkt))
                 print("saved", out)
+            pkt = pipe.get(timeout=5.0)
+            if pkt is None:                  # camera died, don't hang
+                print("no frames for 5 s — camera unplugged, or another"
+                      " program is holding it?", pipe.last_error or "")
+                break
     finally:
         pipe.stop()
         cv2.destroyAllWindows()
