@@ -1,7 +1,7 @@
 # The C and C++ examples, built against an installed DEPZ SDK (an unpacked
 # depz-sdk-native-<version>-<platform> archive):
 #
-#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.9.1-linux-x86_64
+#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.9.2-linux-x86_64
 #   cmake --build build
 #
 # (this file is c/CMakeLists.txt; the top-level CMakeLists.txt builds C and C++ together)
@@ -32,3 +32,11 @@ foreach(ex list_cameras open_frames replay_recording depth_to_disk)
       COMMAND_EXPAND_LISTS)
   endif()
 endforeach()
+
+# SLAM, a library of its own (../slam.cmake).
+include("${CMAKE_CURRENT_LIST_DIR}/../slam.cmake")
+if(DEPZ_SLAM_LIBRARY)
+  add_executable(slam_walk slam_walk.c)
+  target_compile_definitions(slam_walk PRIVATE DEPZ_EXAMPLES_SAMPLE="${DEPZ_EXAMPLES_SAMPLE}")
+  target_link_libraries(slam_walk PRIVATE ${DEPZ_SLAM_LIBRARY} depz::depz)
+endif()

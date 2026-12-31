@@ -6,7 +6,7 @@ Download the native SDK for your platform from the SDK's GitHub release
 it; then, from the repository's root (it builds the C++ examples too):
 
 ```bash
-cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.9.1-linux-x86_64
+cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.9.2-linux-x86_64
 cmake --build build
 ctest --test-dir build              # every example on the sample recording
 ./build/c/open_frames --camera      # the first usable camera
@@ -18,11 +18,25 @@ ctest --test-dir build              # every example on the sample recording
 | `open_frames` | `[--camera [SERIAL]] [--recording PATH] [--frames N]` |
 | `depth_to_disk` | `OUT_DIR [--camera [SERIAL]] [--recording PATH] [--frames N] [--model M] [--variant V] [--engine E]` (OUT_DIR is created when missing) |
 | `replay_recording` | `[PATH]` |
+| `slam_walk` | `[--camera [SERIAL]] [--recording PATH] [--seconds N] [--map PATH] [--save PATH]` |
 
 They print what the Python examples of the same name print. Without
 `--camera` they replay the sample recording, whose path is compiled in.
 Linking: `depz::depz` (base), `depz::depz_depth` (brings `depz_inference`
 and `depz`); with pkg-config, `pkg-config --cflags --libs depz-depth`.
+
+## SLAM
+
+`slam_walk` needs one more library, `libdepz_slam`: the archive `depz-slam-native-<version>-<platform>` of the
+same release. Unpack it over the SDK's, before `cmake`:
+
+```bash
+tar -xzf depz-slam-native-0.9.2-linux-x86_64.tar.gz -C /path/to/depz-sdk-native-0.9.2-linux-x86_64 --strip-components 1
+```
+
+Without it the other examples are built and `slam_walk` is not. On Windows it is not built either: the archive
+there has no import library, a program loads `depz_slam.dll` at run time. What the program prints, and what
+"left out" means: [python/](../python/#slam).
 
 ## Neural models: the engine pack
 

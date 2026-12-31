@@ -5,6 +5,10 @@
 #   ci/run_all.sh native PREFIX       # PREFIX: an unpacked depz-sdk-native-<version>-<platform> archive
 #   ci/run_all.sh csharp VERSION      # the Depz.Camera.Sdk version (NuGet form: 0.3.0, 0.3.0-rc.1);
 #                                     # a package not on nuget.org goes into csharp/packages/ first
+#   ci/run_all.sh rust PREFIX         # PREFIX: as for native, with the SLAM archive unpacked over it
+#
+# The C and C++ SLAM examples need the SLAM archive unpacked over PREFIX (c/README.md); without it, and on
+# Windows, they are skipped. DEPZ_EXAMPLES_SLAM=1 makes a missing SLAM library a failure (CI).
 #
 # The depth examples name a neural model, so the native and C# runs first install the CPU
 # engine pack (ONNX Runtime) with the native archive's CLI: PREFIX/bin/depz for native, the
@@ -57,6 +61,7 @@ case "${1:-}" in
     run python/record_replay       $py "$here/python/record_replay.py" "$out/session.mkv"
     run python/point_cloud_ply     $py "$here/python/point_cloud_ply.py" "$out/cloud.ply"
     run python/recalibration_status $py "$here/python/recalibration_status.py"
+    run python/slam_walk           $py "$here/python/slam_walk.py" --save "$out/walk.map"
     if [ "${DEPZ_EXAMPLES_LEGACY:-1}" != 0 ]; then
       for s in "$here"/examples/0*/*.py; do
         case "$s" in
@@ -78,20 +83,33 @@ case "${1:-}" in
       done
     done
     run cpp/robot_exposure ctest --test-dir "$out/build" -C Release --output-on-failure -R '^cpp\.robot_exposure$'
+    if [ -e "$prefix/lib/libdepz_slam.so.0" ] || [ -e "$prefix/lib/libdepz_slam.0.dylib" ] || [ "${DEPZ_EXAMPLES_SLAM:-0}" = 1 ]; then
+      for lang in c cpp; do  # no such test (no library): ctest fails
+        run "$lang/slam_walk" ctest --test-dir "$out/build" -C Release --output-on-failure --no-tests=error -R "^$lang\.slam_walk\$"
+      done
+    else echo "SKIP c/slam_walk, cpp/slam_walk (no SLAM library in $prefix/lib)"; fi
     ;;
   csharp)
     version="${2:?usage: ci/run_all.sh csharp VERSION}"
     if [ -n "${DEPZ_CLI:-}" ]; then engines "$DEPZ_CLI"; else echo "DEPZ_CLI not set: the CPU engine pack must already be installed"; fi
     cd "$here/csharp" || exit 100
-    for p in ListCameras OpenFrames ReplayRecording DepthToDisk; do
+    for p in ListCameras OpenFrames ReplayRecording DepthToDisk SlamWalk; do
       dotnet build "$p" -c Release -p:DepzSdkVersion="$version" -o "$out/bin/$p" || { echo "FAIL csharp/$p (build)"; failed=$((failed + 1)); names+=("csharp/$p"); continue; }
     done
     run csharp/ListCameras     "$out/bin/ListCameras/ListCameras"
     run csharp/OpenFrames      "$out/bin/OpenFrames/OpenFrames" --frames 10
     run csharp/ReplayRecording "$out/bin/ReplayRecording/ReplayRecording"
     run csharp/DepthToDisk     "$out/bin/DepthToDisk/DepthToDisk" "$out/depth" --frames 3
+    run csharp/SlamWalk        "$out/bin/SlamWalk/SlamWalk" --save "$out/walk.map"
     ;;
-  *) echo "usage: ci/run_all.sh python | native PREFIX | csharp VERSION" >&2; exit 2 ;;
+  rust)
+    prefix="$(cd "${2:?usage: ci/run_all.sh rust PREFIX}" && pwd)" || exit 100
+    export DEPZ_LIB_DIR="$prefix/lib" CARGO_TARGET_DIR="$out/rust"
+    export LD_LIBRARY_PATH="$DEPZ_LIB_DIR" DYLD_LIBRARY_PATH="$DEPZ_LIB_DIR"
+    cargo build --manifest-path "$here/rust/Cargo.toml" || exit 100
+    run rust/slam_walk "$out/rust/debug/slam_walk" --save "$out/walk.map"
+    ;;
+  *) echo "usage: ci/run_all.sh python | native PREFIX | csharp VERSION | rust PREFIX" >&2; exit 2 ;;
 esac
 
 if [ "$failed" = 0 ]; then echo "all examples ran"; else echo "$failed example(s) failed: ${names[*]}"; fi

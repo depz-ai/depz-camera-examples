@@ -18,3 +18,7 @@ xcuserdata/
 ios/DepzCameraSdk/
 obj/
 bin/
+rust/target/
+rust/Cargo.lock
+*.map
+!rust/src/bin/

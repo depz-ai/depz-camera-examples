@@ -5,9 +5,9 @@ libraries of every platform). The version is a build property:
 
 ```bash
 cd csharp
-dotnet run --project OpenFrames -p:DepzSdkVersion=0.9.1
-dotnet run --project OpenFrames -p:DepzSdkVersion=0.9.1 -- --camera
-dotnet run --project DepthToDisk -p:DepzSdkVersion=0.9.1 -- out --frames 5
+dotnet run --project OpenFrames -p:DepzSdkVersion=0.9.2
+dotnet run --project OpenFrames -p:DepzSdkVersion=0.9.2 -- --camera
+dotnet run --project DepthToDisk -p:DepzSdkVersion=0.9.2 -- out --frames 5
 ```
 
 A package that is not on nuget.org (a release candidate from the SDK's GitHub
@@ -20,9 +20,13 @@ release, `Depz.Camera.Sdk.0.3.0-rc.1.nupkg`) goes into `csharp/packages/`;
 | `OpenFrames` | `[--camera [SERIAL]] [--recording PATH] [--frames N]` |
 | `DepthToDisk` | `OUT_DIR [--camera [SERIAL]] [--recording PATH] [--frames N] [--model M] [--variant V] [--engine E]` |
 | `ReplayRecording` | `[PATH]` |
+| `SlamWalk` | `[--camera [SERIAL]] [--recording PATH] [--seconds N] [--map PATH] [--save PATH]` |
 
 They print what the Python, C and C++ examples of the same name print. The
 sample recording is copied beside each program and is the default source.
+
+`SlamWalk` uses one more package, `Depz.Camera.Sdk.Slam`, of exactly the version of `Depz.Camera.Sdk`. What it
+prints, and what "left out" means: [python/](../python/#slam).
 
 ## Neural models: the engine pack
 

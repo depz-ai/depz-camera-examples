@@ -1,0 +1,14 @@
+# The Rust examples: `cargo run --bin slam_walk` in this folder, with DEPZ_LIB_DIR naming the
+# SDK's native libraries (README.md).
+[package]
+name = "depz-camera-examples"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.77"
+license = "MIT"
+publish = false
+
+# The two crates and the native libraries are of exactly the same version.
+[dependencies]
+depz-camera-sdk = "=0.9.2"
+depz-camera-sdk-slam = "=0.9.2"

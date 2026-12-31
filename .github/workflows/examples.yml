@@ -2,12 +2,15 @@ name: Examples
 
 # Runs every example against one released (or pre-released) DEPZ camera SDK, on the
 # sample recording: no camera. Started by hand for a version, e.g. after the SDK's
-# release run:   gh workflow run examples.yml -f version=0.9.1rc1
+# release run:   gh workflow run examples.yml -f version=0.9.2rc1
 #
-#   Python   the wheels from PyPI (pip install depz-camera-sdk[cpu]==VERSION), or with
+#   Python   the wheels from PyPI (pip install depz-camera-sdk[cpu,slam]==VERSION), or with
 #            from=github-release from the SDK's GitHub release (a pre-release not on PyPI)
 #   C, C++   the native archive of the SDK's GitHub release (depz-sdk-native-VERSION-PLATFORM)
-#   C#       Depz.Camera.Sdk from nuget.org, or the .nupkg of the SDK's GitHub release
+#            with the SLAM archive (depz-slam-native-VERSION-PLATFORM) over it on Linux and macOS
+#   C#       Depz.Camera.Sdk and Depz.Camera.Sdk.Slam from nuget.org, or the .nupkg files of the
+#            SDK's GitHub release
+#   Rust     depz-camera-sdk and depz-camera-sdk-slam from crates.io, on Linux, with both archives
 #   Web      @depz/camera-sdk-web from npm: the page is type-checked and built, not opened
 #   Unity    com.depz.camera-sdk-SEMVER.tgz of the SDK's GitHub release, in batchmode (GameCI);
 #            needs the Unity licence secrets. Without them the unity job is skipped (grey, a
@@ -71,9 +74,9 @@ jobs:
         run: |
           if [ "${{ inputs.from }}" = github-release ]; then
             gh release download "$TAG" -R "$SDK_REPO" -p "*.whl" -D wheels
-            pip install --find-links wheels "depz-camera-sdk[cpu]==$VERSION"
+            pip install --find-links wheels "depz-camera-sdk[cpu,slam]==$VERSION"
           else
-            pip install "depz-camera-sdk[cpu]==$VERSION"
+            pip install "depz-camera-sdk[cpu,slam]==$VERSION"
           fi
           pip install -r python/requirements-examples.txt
       - run: python -c "import depz_camera_sdk as s; print(s.__version__)"
@@ -132,6 +135,14 @@ jobs:
       - name: The CPU engine pack from the engines job (no download on Windows / macOS in 0.3.0)
         if: matrix.platform != 'linux-x86_64'
         run: echo "DEPZ_ENGINES_FROM=$PWD/packs/engines-cpu-${{ matrix.platform }}.tar" >> "$GITHUB_ENV"
+      - name: The SLAM library over the SDK (the C and C++ SLAM examples link it, not on Windows)
+        if: matrix.platform != 'windows-amd64'
+        run: |
+          a="depz-slam-native-$VERSION-${{ matrix.platform }}.tar.gz"
+          gh release download "$TAG" -R "$SDK_REPO" -p "$a" -p "$a.sha256" -D slam
+          (cd slam && if command -v sha256sum >/dev/null; then sha256sum -c "$a.sha256"; else shasum -a 256 -c "$a.sha256"; fi)
+          tar -xzf "slam/$a" -C "$DEPZ_PREFIX" --strip-components 1
+          echo DEPZ_EXAMPLES_SLAM=1 >> "$GITHUB_ENV"
       - run: ci/run_all.sh native "$DEPZ_PREFIX"
 
   csharp:
@@ -156,7 +167,7 @@ jobs:
           nv=$(python3 -c "import re,sys; v=sys.argv[1]; m=re.fullmatch(r'(\d+\.\d+\.\d+)(?:(a|b|rc)(\d+))?', v); assert m, v; print(m[1] + ('' if not m[2] else '-' + {'a':'alpha','b':'beta','rc':'rc'}[m[2]] + '.' + m[3]))" "$VERSION")
           echo "NUGET_VERSION=$nv" >> "$GITHUB_ENV"
           if [ "${{ inputs.from }}" = github-release ]; then
-            gh release download "$TAG" -R "$SDK_REPO" -p "Depz.Camera.Sdk.$nv.nupkg" -D csharp/packages
+            gh release download "$TAG" -R "$SDK_REPO" -p "Depz.Camera.Sdk.$nv.nupkg" -p "Depz.Camera.Sdk.Slam.$nv.nupkg" -D csharp/packages
           fi
       - name: The engine CLI (bin/depz of the native archive) and, off Linux, the CPU pack
         run: |
@@ -172,6 +183,23 @@ jobs:
       - if: matrix.platform != 'linux-x86_64'
         run: echo "DEPZ_ENGINES_FROM=$PWD/packs/engines-cpu-${{ matrix.platform }}.tar" >> "$GITHUB_ENV"
       - run: ci/run_all.sh csharp "$NUGET_VERSION"
+
+  rust:
+    runs-on: ubuntu-latest
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: The SDK version (given, or the examples' pin)
+        run: bash ci/sdk_version.sh >> "$GITHUB_ENV"
+      - name: The native SDK and the SLAM library
+        run: |
+          mkdir sdk
+          for a in "depz-sdk-native-$VERSION-linux-x86_64" "depz-slam-native-$VERSION-linux-x86_64"; do
+            gh release download "$TAG" -R "$SDK_REPO" -p "$a.tar.gz"
+            tar -xzf "$a.tar.gz" -C sdk --strip-components 1
+          done
+          sed -i "s/\"=[0-9][^\"]*\"/\"=$VERSION\"/" rust/Cargo.toml
+      - run: ci/run_all.sh rust sdk
 
   web:
     runs-on: ubuntu-latest

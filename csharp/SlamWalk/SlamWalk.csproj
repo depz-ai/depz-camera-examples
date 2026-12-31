@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- SLAM is a package of its own, of exactly the SDK's version. -->
+    <PackageReference Include="Depz.Camera.Sdk.Slam" Version="$(DepzSdkVersion)" />
+  </ItemGroup>
+</Project>

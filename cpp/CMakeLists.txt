@@ -1,6 +1,6 @@
 # The C++ examples (C++17, depz/depz.hpp), built against an installed DEPZ SDK:
 #
-#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.9.1-linux-x86_64
+#   cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.9.2-linux-x86_64
 #   cmake --build build
 #
 # The programs are named <example>_cpp, beside the C ones of ../c (robot_exposure has no C one).
@@ -26,3 +26,11 @@ foreach(ex list_cameras open_frames replay_recording depth_to_disk robot_exposur
       COMMAND_EXPAND_LISTS)
   endif()
 endforeach()
+
+# SLAM, a library of its own (../slam.cmake).
+include("${CMAKE_CURRENT_LIST_DIR}/../slam.cmake")
+if(DEPZ_SLAM_LIBRARY)
+  add_executable(slam_walk_cpp slam_walk.cpp)
+  target_compile_definitions(slam_walk_cpp PRIVATE DEPZ_EXAMPLES_SAMPLE="${DEPZ_EXAMPLES_SAMPLE}")
+  target_link_libraries(slam_walk_cpp PRIVATE ${DEPZ_SLAM_LIBRARY} depz::depz_depth)
+endif()
