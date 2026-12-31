@@ -16,3 +16,5 @@ web/dist/
 .DS_Store
 xcuserdata/
 ios/DepzCameraSdk/
+obj/
+bin/
