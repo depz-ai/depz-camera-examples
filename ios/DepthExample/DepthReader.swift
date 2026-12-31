@@ -24,14 +24,17 @@ final class DepthReader: ObservableObject {
 
     @Published private(set) var left: CGImage?
     @Published private(set) var depth: CGImage?
-    @Published private(set) var line = "Connect a DEPZ camera to an iPad with USB-C, or play the sample recording."
+    @Published private(set) var line = "Connect a DEPZ camera, or play the sample recording."
     private var run: Run?
 
     func openCamera() async {
-        // The system asks the person once; the reason is NSCameraUsageDescription in Info.plist.
-        guard await requestCameraAccess() else {
-            line = "This app may not use the camera. Allow it in Settings."
-            return
+        // On an iPad the system asks the person once; the reason is NSCameraUsageDescription in Info.plist.
+        // At an iPhone the camera sends its pictures over USB MIDI 2.0: no permission is needed.
+        if UIDevice.current.userInterfaceIdiom != .phone {
+            guard await requestCameraAccess() else {
+                line = "This app may not use the camera. Allow it in Settings."
+                return
+            }
         }
         start(.camera)
     }

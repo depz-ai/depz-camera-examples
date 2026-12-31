@@ -26,7 +26,7 @@ from this computer (`localhost`). If your server sends a `Permissions-Policy` he
 | Browser | Camera | Recording |
 |---|---|---|
 | Chrome, Edge: Windows, macOS, Linux | yes (tried on Linux) | yes |
-| Firefox: Linux | a DEPZ Varius with firmware 8 or newer (a Varius V: 7); for others use Chrome or Chromium | yes, depth on the processor |
+| Firefox: Linux | a DEPZ Varius (firmware 10 or newer), a Varius V (11) or a Minima (4); for others use Chrome or Chromium | yes, depth on the processor |
 | Chrome: Android | no: it shows a web page no DEPZ camera | yes |
 | any browser on an iPhone | no | no |
 | Safari, Firefox on Windows and macOS | not tried | not tried |

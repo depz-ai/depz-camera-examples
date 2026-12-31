@@ -2,8 +2,8 @@
 // Writes the ready set EXPOSURE_LOW_BLUR and prints the exposure and the gain of
 // every frame. The first frames still show the exposure from before the set; where one
 // or two frames may have either value, FrameTiming's exposure_uncertainty_ns says how far
-// it may be off. A DEPZ Varius with firmware 6 or later (a Varius V: 7) writes both into
-// its pictures itself: then they are the camera's own, but for about 7 frames after a
+// it may be off. A DEPZ Varius, a Varius V and a Minima write both into
+// their pictures themselves: then they are the camera's own, but for about 7 frames after a
 // change the gain is not known.
 //
 //   robot_exposure_cpp [--camera [SERIAL]] [--recording PATH] [--frames N]
@@ -11,7 +11,7 @@
 // This automatic exposure is the SDK's own. It runs on Linux with a DEPZ Varius, Minima
 // or Clarity. On Windows, on macOS and with an Odin the camera keeps its own automatic
 // exposure: the limits of the set are then "not applied", the program goes on, and a
-// frame's gain is known only from a Varius. A recording has nothing to set.
+// frame's gain is known only from a camera that writes it. A recording has nothing to set.
 //
 // Close the source at the end (here: pipeline.stop()): the camera then gets back the
 // settings it had. A program that ends without that leaves the camera in manual exposure

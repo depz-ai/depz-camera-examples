@@ -1,4 +1,4 @@
-// Depth on an iPad or iPhone: a DEPZ camera on an iPad with USB-C, or a recording on both.
+// Depth on an iPad or iPhone, from a DEPZ camera or from a recording.
 import SwiftUI
 
 @main
