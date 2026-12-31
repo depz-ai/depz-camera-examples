@@ -2,7 +2,7 @@
 // Writes the ready set EXPOSURE_LOW_BLUR and prints the exposure and the gain of
 // every frame. The first frames still show the exposure from before the set; where one
 // or two frames may have either value, FrameTiming's exposure_uncertainty_ns says how far
-// it may be off. A DEPZ Varius, a Varius V and a Minima write both into
+// it may be off. A DEPZ Varius, a Varius V, a Minima and a Clarity write both into
 // their pictures themselves: then they are the camera's own, but for about 7 frames after a
 // change the gain is not known.
 //

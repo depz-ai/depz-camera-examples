@@ -15,8 +15,8 @@ These examples are for SDK 0.9.6. The default branch `main` follows the current 
 branch (`v0.9.6`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
 `git clone --branch v0.9.6 https://github.com/depz-ai/depz-camera-examples.git`.
 
-**This SDK needs new camera firmware: a Varius 10 or newer, a Varius V 11 or newer and a Minima 4 or newer.** A Clarity
-needs 2 or newer, as before; an Odin needs nothing. A camera
+**This SDK needs new camera firmware: a Varius 10 or newer, a Varius V 11 or newer, a Minima 4 or newer and a
+Clarity 3 or newer.** An Odin needs nothing. A camera
 with an older firmware does not open (`legacy_camera`; [list_cameras.py](python/list_cameras.py) shows it) until it
 is updated, once: in the DEPZ viewer with **Update** (since 0.7.4 also in its Android app, tried there with a Minima
 only so far), or without the viewer by
@@ -24,11 +24,12 @@ only so far), or without the viewer by
 the camera stopped. It takes about half a minute (do not unplug the camera) and keeps the serial, the
 calibration and the correction; picture settings saved in the camera (exposure, white balance) return to their defaults. Recordings
 made with an older firmware still play. A camera that cannot be updated now works with an older branch: `v0.9.5`
-(a Varius with firmware 8, a Varius V with 7, a Minima with 3), `v0.8.1`
+(a Varius with firmware 8, a Varius V with 7, a Minima with 3, a Clarity with 2), `v0.8.1`
 (a Clarity with firmware 1), `v0.8.0` (a Varius with firmware 6), `v0.7.5` (a Varius with 4, a Varius V with 5), `v0.7.4` (a Varius V with 3) or `v0.7.2`.
 
 With the new firmware a Varius, a Varius V and a Minima also give 640x360 per eye at 60 pictures a second, and an iPhone gets live
-video from them ([ios/](ios/)). The camera's 4:3 sizes (640x480, 1280x480) are gone. The SDK never offered them: only a program that opens
+video from them ([ios/](ios/)). A Clarity gives an iPhone video too, and has 640x360 per eye at up to 30 pictures a second. The cameras'
+4:3 sizes (640x480, 1280x480; on a Clarity 320x240 to 1600x600) are gone. The SDK never offered them: only a program that opens
 the camera as a webcam, without the SDK, has to take another size.
 
 At the start of a stream (the first 0.4 to 0.9 seconds at 30 frames per second, longer in little light) the pictures of a

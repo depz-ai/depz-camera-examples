@@ -6,7 +6,7 @@ computed on the device.
 | Device | Camera | Sample recording |
 |---|---|---|
 | iPad with USB-C | yes: the camera's cable goes into the iPad | yes |
-| iPhone with USB-C | yes: a DEPZ Varius (firmware 10 or newer), a Varius V (11) or a Minima (4) | yes |
+| iPhone with USB-C | yes: a DEPZ Varius (firmware 10 or newer), a Varius V (11), a Minima (4) or a Clarity (3) | yes |
 | the simulator of Xcode | no | yes |
 
 The example was run in the simulator with the sample recording. It has not been tried with a camera on an iPad
