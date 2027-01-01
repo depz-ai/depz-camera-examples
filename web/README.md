@@ -16,7 +16,7 @@ npm run dev        # then open the address it prints, on this computer
 ```
 
 **Play the sample recording** needs no camera. **Connect a camera** asks the browser for access to it.
-The first start with depth loads the model (24 MB) and the runtime; the browser keeps the model.
+The first start with depth loads the model (22 MB) and the runtime; the browser keeps the model.
 
 `npm run build` writes the finished page into `dist/`. Serve it over https: a browser gives cameras only to a page from https or
 from this computer (`localhost`). If your server sends a `Permissions-Policy` header, it must allow `camera=(self)`.
@@ -38,6 +38,7 @@ from this computer (`localhost`). If your server sends a `Permissions-Policy` he
 [src/main.ts](src/main.ts) is the whole program:
 
 - `listCameras()` and `openCamera()` open a camera, `openRecording()` a file;
+- `onProgress` is told what a start waits for: the camera, the model's download in bytes, its preparation, the first picture;
 - `pipeline.onFrame` gets each frame: `left` and `right` are pictures (RGBA), `depth` is in metres, 0 where there is none;
 - `pipeline.close()` stops it and lets the camera go;
 - every failure is a `DepzError` with a stable `code`.

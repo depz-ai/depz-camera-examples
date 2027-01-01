@@ -52,12 +52,9 @@ int main(int argc, char **argv) {
   int written = 0;
   try {
     depz::Context ctx = depz::Context::create();
-    // A neural model's files: downloaded once, then cached (sgbm has none).
+    // In a terminal: a line for what the start waits for, the model's first download above all.
+    ctx.set_progress(depz_progress_print, ctx.get());
     const char *engine = args.engine.empty() ? nullptr : args.engine.c_str();
-    if (!depz::is_model_cached(ctx, args.model.c_str(), args.variant.c_str(), engine)) {
-      std::fprintf(stderr, "downloading %s %s...\n", args.model.c_str(), args.variant.c_str());
-      depz::download_model(ctx, args.model.c_str(), args.variant.c_str(), engine);
-    }
     depz::Inference model = depz::Inference::create(ctx, args.model.c_str(), args.variant.c_str(), engine);
     depz::StageHandle depth = depz::make_depth_stage(model);
     depz::Source source = examples::open_source(ctx, args);

@@ -1,7 +1,7 @@
 // Depth in a web page: a DEPZ camera or a recording, the left picture, the depth map and the
 // distance under the mouse. Everything is computed in this page; no picture leaves it.
 import { DepzError, errorCodeName, listCameras, openCamera, openRecording, webgpuProblem } from "@depz/camera-sdk-web";
-import type { EngineName, FloatMap, FramePacket, Picture, Pipeline } from "@depz/camera-sdk-web";
+import type { EngineName, FloatMap, FramePacket, Picture, Pipeline, ProgressEvent } from "@depz/camera-sdk-web";
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 const status = $("status"), distance = $("distance"), engine = $<HTMLSelectElement>("engine");
@@ -52,12 +52,19 @@ function show(frame: FramePacket): void {
 /** What went wrong: a stable code to act on, and a short line. */
 const words = (e: unknown): string => (e instanceof DepzError ? `${errorCodeName(e.code)}: ${e.message}` : e instanceof Error ? e.message : String(e));
 
+/** What a start waits for, in words. */
+const steps: Partial<Record<ProgressEvent["step"], string>> = { camera: "Opening the camera.", prepare: "Preparing the depth model.", picture: "Waiting for the first picture." };
+function waiting(e: ProgressEvent): string {
+  if (e.step === "download" && e.done !== null && e.total) return `Loading the depth model: ${(e.done / 1e6).toFixed(0)} of ${(e.total / 1e6).toFixed(0)} MB`;
+  return steps[e.step] ?? "Loading the depth model.";
+}
+
 function stop(): void {
   pipeline?.close(); // stops, and lets the camera go
   pipeline = depth = null;
 }
 
-async function start(open: (options: { method: "fast"; engine: EngineName; onProgress: (share: number) => void }) => Promise<Pipeline>): Promise<void> {
+async function start(open: (options: { method: "fast"; engine: EngineName; onProgress: (e: ProgressEvent) => void }) => Promise<Pipeline>): Promise<void> {
   stop();
   const buttons = document.querySelectorAll<HTMLButtonElement | HTMLInputElement>("button, input");
   buttons.forEach((b) => { b.disabled = true; }); // one start at a time
@@ -67,8 +74,8 @@ async function start(open: (options: { method: "fast"; engine: EngineName; onPro
     // The SDK never takes another engine by itself: ask first, and say so.
     const problem = name === "webgpu" ? await webgpuProblem() : null;
     if (problem) throw new Error(`The graphics card cannot be used here (${problem}). Choose the processor.`);
-    status.textContent = "Starting. The first time the depth model is loaded (24 MB).";
-    pipeline = await open({ method: "fast", engine: name, onProgress: (share) => { status.textContent = `Loading the depth model: ${Math.round(share * 100)} %`; } });
+    status.textContent = "Starting. The first time the depth model is loaded (22 MB).";
+    pipeline = await open({ method: "fast", engine: name, onProgress: (e) => { status.textContent = waiting(e); } });
     pipeline.onFrame = show;
     pipeline.onEnd = (error) => { status.textContent = error ? words(error) : "The recording ended."; };
   } catch (e) {

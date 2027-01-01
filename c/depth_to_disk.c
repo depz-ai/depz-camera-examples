@@ -157,16 +157,8 @@ int main(int argc, char **argv) {
   }
 
   if (depz_context_create(NULL, &ctx) != DEPZ_OK) return fail("context");
-  { /* a neural model's files: downloaded once, then cached (sgbm has none) */
-    int32_t cached = 1;
-    if (depz_model_is_cached(ctx, model, variant, engine, 0, 0, &cached) == DEPZ_OK && !cached) {
-      fprintf(stderr, "downloading %s %s...\n", model, variant);
-      if (depz_model_download(ctx, model, variant, engine, 0, 0, NULL, NULL) != DEPZ_OK) {
-        rc = fail("model download");
-        goto done;
-      }
-    }
-  }
+  /* In a terminal: a line for what the start waits for, the model's first download above all. */
+  depz_context_set_progress(ctx, depz_progress_print, ctx);
   if (depz_inference_create(ctx, model, variant, engine, 0, 0, NULL, NULL, &inf) != DEPZ_OK) {
     rc = fail("model");
     goto done;

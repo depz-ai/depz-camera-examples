@@ -18,8 +18,8 @@ branch (`v0.9.7`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
 **This SDK needs new camera firmware: a Varius 12 or newer, a Varius V 13 or newer, a Minima 5 or newer and a
 Clarity 4 or newer.** An Odin needs nothing. A camera
 with an older firmware does not open (`legacy_camera`; [list_cameras.py](python/list_cameras.py) shows it) until it
-is updated, once: in the DEPZ viewer with **Update** (since 0.7.4 also in its Android app, tried there with a Minima
-only so far), or without the viewer by
+is updated, once: in DEPZ Camera Viewer or DEPZ Camera SLAM with **Update** (also in the viewer's Android app, tried there
+with a Minima only so far), or without these programs by
 `pip install -U depz-camera-tools` and `python -m depz_camera_tools.update_firmware`, with every program that uses
 the camera stopped. It takes about half a minute (do not unplug the camera) and keeps the serial, the
 calibration and the correction; picture settings saved in the camera (exposure, white balance) return to their defaults. Recordings

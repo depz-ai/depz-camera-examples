@@ -42,12 +42,7 @@ Directory.CreateDirectory(outDir);
 var written = 0;
 try
 {
-    // A neural model's files: downloaded once, then cached (sgbm has none).
-    if (!DepzInference.IsModelCached(model, variant, engine))
-    {
-        Console.Error.WriteLine($"downloading {model} {variant}...");
-        DepzInference.DownloadModel(model, variant, engine);
-    }
+    // Downloads a neural model on first use; in a terminal the SDK shows by itself what it waits for.
     using var inference = DepzInference.BuildInference(model, variant, engine);
     FrameSource source = camera != null
         ? new CameraSource(DepzSdk.FindCamera(camera.Length > 0 ? camera : null))
