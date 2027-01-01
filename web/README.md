@@ -23,13 +23,13 @@ from this computer (`localhost`). If your server sends a `Permissions-Policy` he
 
 ## Where it works
 
-| Browser | Camera | Recording |
-|---|---|---|
-| Chrome, Edge: Windows, macOS, Linux | yes (tried on Linux) | yes |
-| Firefox: Linux | a DEPZ Varius (firmware 12 or newer), a Varius V (13), a Minima (5) or a Clarity (4); for others use Chrome or Chromium | yes, depth on the processor |
-| Chrome: Android | no: it shows a web page no DEPZ camera | yes |
-| any browser on an iPhone | no | no |
-| Safari, Firefox on Windows and macOS | not tried | not tried |
+| To open | Browser |
+|---|---|
+| a DEPZ camera | Chrome, Edge and other browsers made from Chromium, on Linux |
+| a DEPZ Varius (firmware 12 or newer), a Varius V (13), a Minima (5) or a Clarity (4) | Firefox on Linux too, with depth on the processor; for other cameras use Chrome or Chromium |
+| a recording | Chrome and Firefox on Linux, Chrome and Edge on Windows, Chrome on Android |
+
+No browser on a phone opens a camera; on an iPhone the page does not work at all.
 
 "The graphics card" needs WebGPU. The SDK never takes another engine by itself; when WebGPU is missing, the page says so: choose the processor.
 

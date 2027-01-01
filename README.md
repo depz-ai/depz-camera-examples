@@ -117,9 +117,8 @@ engine).
   example project runs on a recording: `python examples/01_first_depth_map/first_depth_map.py session.mkv`.
 - Python 3.10 or newer.
 - Windows 10+ (x64), Linux (x86_64 or ARM64, glibc 2.28+) or macOS 15+ on
-  Apple Silicon (no Intel Macs). macOS: preview, not fully verified in 0.9.8.
-  Jetson: preview, not fully verified in 0.9.8. The SDK itself also runs on Windows 11 ARM64, but these
-  example projects have not been tried there: `requirements.txt` asks for
+  Apple Silicon (no Intel Macs). macOS and Jetson: a preview. The SDK itself also runs on Windows 11 ARM64, but these
+  example projects do not install there: `requirements.txt` asks for
   `opencv-python` (the examples draw their windows with it), and PyPI has no
   wheel of it for that platform.
 - A tape measure. This is not a joke — it is half of every example project.

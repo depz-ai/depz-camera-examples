@@ -9,9 +9,6 @@ computed on the device.
 | iPhone with USB-C | yes: a DEPZ Varius (firmware 12 or newer), a Varius V (13), a Minima (5) or a Clarity (4) | yes |
 | the simulator of Xcode | no | yes |
 
-The example was run in the simulator with the sample recording. It has not been tried with a camera on an iPad
-or an iPhone yet.
-
 An iPhone gives an app no USB video, so there the camera sends its pictures over USB MIDI 2.0 instead; the SDK asks it to. There is one size
 and one rate: 640x360 per eye, 30 pictures a second, fewer in the dark. The start takes about 3 seconds. While the camera runs, the app
 cannot play sound. When the app stops the camera or leaves the screen, the camera is an ordinary webcam again.
