@@ -15,8 +15,8 @@ These examples are for SDK 0.9.6. The default branch `main` follows the current 
 branch (`v0.9.6`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
 `git clone --branch v0.9.6 https://github.com/depz-ai/depz-camera-examples.git`.
 
-**This SDK needs new camera firmware: a Varius 10 or newer, a Varius V 11 or newer, a Minima 4 or newer and a
-Clarity 3 or newer.** An Odin needs nothing. A camera
+**This SDK needs new camera firmware: a Varius 12 or newer, a Varius V 13 or newer, a Minima 5 or newer and a
+Clarity 4 or newer.** An Odin needs nothing. A camera
 with an older firmware does not open (`legacy_camera`; [list_cameras.py](python/list_cameras.py) shows it) until it
 is updated, once: in the DEPZ viewer with **Update** (since 0.7.4 also in its Android app, tried there with a Minima
 only so far), or without the viewer by
@@ -33,7 +33,7 @@ video from them ([ios/](ios/)). A Clarity gives an iPhone video too, and has 640
 the camera as a webcam, without the SDK, has to take another size.
 
 At the start of a stream (the first 0.4 to 0.9 seconds at 30 frames per second, longer in little light) the pictures of a
-Varius V (firmware 11) can carry a black and white line in their top one to three rows. A Varius has no
+Varius V (firmware 13) can carry a black and white line in their top one to three rows. A Varius has no
 such line.
 
 ## Languages
