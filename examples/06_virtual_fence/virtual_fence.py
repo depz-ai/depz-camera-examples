@@ -204,11 +204,7 @@ def compose(pkt, plane, lumps, zone, marks, alarm, msg, proj, clicks) -> np.ndar
 def canvas_projection(cloud: np.ndarray) -> "np.ndarray | None":
     """The 3x4 projection of the frame's pixel grid, fitted from the point
     cloud: every pixel's (X, Y, Z) projects back onto that pixel,
-    u = fx*X/Z + cx and v = fy*Y/Z + cy. None until the cloud has points.
-
-    A stand-in: SDK 0.3.0 has no public intrinsics of the delivered frame (the
-    calibration's canvas matrix is internal and includes the model's padding).
-    Replace it with the SDK's own once it has one."""
+    u = fx*X/Z + cx and v = fy*Y/Z + cy. None until the cloud has points."""
     h, w = cloud.shape[:2]
     v, u = np.mgrid[0:h, 0:w]
     ok = np.isfinite(cloud).all(axis=2) & (cloud[..., 2] > 0)
