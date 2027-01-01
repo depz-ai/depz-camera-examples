@@ -10,5 +10,5 @@ publish = false
 
 # The two crates and the native libraries are of exactly the same version.
 [dependencies]
-depz-camera-sdk = "=0.9.7"
-depz-camera-sdk-slam = "=0.9.7"
+depz-camera-sdk = "=0.9.8"
+depz-camera-sdk-slam = "=0.9.8"
