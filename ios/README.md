@@ -6,7 +6,7 @@ computed on the device.
 | Device | Camera | Sample recording |
 |---|---|---|
 | iPad with USB-C | yes: the camera's cable goes into the iPad | yes |
-| iPhone with USB-C | yes: a DEPZ Varius (firmware 12 or newer), a Varius V (13), a Minima (5) or a Clarity (4) | yes |
+| iPhone with USB-C | yes: a DEPZ Varius (firmware 28 or newer), a Varius V (29), a Minima (5) or a Clarity (5) | yes |
 | the simulator of Xcode | no | yes |
 
 An iPhone gives an app no USB video, so there the camera sends its pictures over USB MIDI 2.0 instead; the SDK asks it to. There is one size

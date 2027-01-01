@@ -15,25 +15,27 @@ These examples are for SDK 0.9.8. The default branch `main` follows the current 
 branch (`v0.9.8`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
 `git clone --branch v0.9.8 https://github.com/depz-ai/depz-camera-examples.git`.
 
-**This SDK needs new camera firmware: a Varius 12 or newer, a Varius V 13 or newer, a Minima 5 or newer and a
-Clarity 4 or newer.** An Odin needs nothing. A camera
+**This SDK needs new camera firmware: a Varius 28 or newer, a Varius V 29 or newer and a Clarity 5 or newer.** A Minima
+needs 5, as with SDK 0.9.8, and an Odin needs nothing. A camera
 with an older firmware does not open (`legacy_camera`; [list_cameras.py](python/list_cameras.py) shows it) until it
-is updated, once: in DEPZ Camera Viewer or DEPZ Camera SLAM with **Update** (also in the viewer's Android app, tried there
-with a Minima only so far), or without these programs by
+is updated, once: in DEPZ Camera Viewer or DEPZ Camera SLAM with **Update** (also in their Android apps, both 0.9.9 or newer),
+or without these programs by
 `pip install -U depz-camera-tools` and `python -m depz_camera_tools.update_firmware`, with every program that uses
 the camera stopped. It takes about half a minute (do not unplug the camera) and keeps the serial, the
 calibration and the correction; picture settings saved in the camera (exposure, white balance) return to their defaults. Recordings
-made with an older firmware still play. A camera that cannot be updated now works with an older branch: `v0.9.5`
+made with an older firmware still play. A camera that cannot be updated now works with an older branch: `v0.9.8`
+(a Varius with firmware 12, a Varius V with 13, a Clarity with 4), `v0.9.5`
 (a Varius with firmware 8, a Varius V with 7, a Minima with 3, a Clarity with 2), `v0.8.1`
 (a Clarity with firmware 1), `v0.8.0` (a Varius with firmware 6), `v0.7.5` (a Varius with 4, a Varius V with 5), `v0.7.4` (a Varius V with 3) or `v0.7.2`.
 
-With the new firmware a Varius, a Varius V and a Minima also give 640x360 per eye at 60 pictures a second, and an iPhone gets live
-video from them ([ios/](ios/)). A Clarity gives an iPhone video too, and has 640x360 per eye at up to 30 pictures a second. The cameras'
+With the new firmware live video on an iPhone ([ios/](ios/)) no longer stops when the scene goes from near darkness to very much
+detail; a Minima keeps that limit, which comes rarely. A Varius, a Varius V and a Minima give 640x360 per eye at 60 pictures a
+second, and an iPhone gets live video from them. A Clarity gives an iPhone video too, and has 640x360 per eye at up to 30 pictures a second. The cameras'
 4:3 sizes (640x480, 1280x480; on a Clarity 320x240 to 1600x600) are gone. The SDK never offered them: only a program that opens
 the camera as a webcam, without the SDK, has to take another size.
 
 At the start of a stream (the first 0.4 to 0.9 seconds at 30 frames per second, longer in little light) the pictures of a
-Varius V (firmware 13) can carry a black and white line in their top one to three rows. A Varius has no
+Varius V (firmware 29) can carry a black and white line in their top one to three rows. A Varius has no
 such line.
 
 ## Languages
@@ -158,7 +160,7 @@ Example project 5 needs MediaPipe, which has to be installed separately — see
 
 [`.github/workflows/examples.yml`](.github/workflows/examples.yml) runs every
 example of Python, C, C++ and C# on the sample recording against one SDK version, on
-Linux, Windows and macOS (the C and C++ SLAM examples not on Windows), the Rust one on Linux, and builds the web page (macOS: preview, not fully verified in 0.9.8;
+Linux, Windows and macOS (the C and C++ SLAM examples not on Windows), the Rust one on Linux, and builds the web page (macOS: preview;
 `gh workflow run examples.yml -f version=0.9.8`).
 `ci/run_all.sh python | native PREFIX | csharp VERSION | rust PREFIX` does the same on your
 machine.
