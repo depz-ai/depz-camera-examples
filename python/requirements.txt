@@ -1,8 +1,8 @@
-# The DEPZ camera SDK 0.9.10 with the ONNX Runtime CPU engine and SLAM (only slam_walk.py needs
+# The DEPZ camera SDK 0.10.0 with the ONNX Runtime CPU engine and SLAM (only slam_walk.py needs
 # "slam"; take it out on an x86 processor without AVX2). For a GPU or another
 # accelerator use one of the SDK's other extras instead of "cpu" (the install selector
 # at https://depz.ai/developers/depth-cameras/sdk?utm_source=examples&utm_medium=docs&utm_campaign=camera-sdk&utm_content=sdk lists them). The classical matcher
 # (`--model sgbm`) needs no extra at all.
-depz-camera-sdk[cpu,slam]==0.9.10
+depz-camera-sdk[cpu,slam]==0.10.0
 
 -r requirements-examples.txt

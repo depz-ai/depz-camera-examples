@@ -11,12 +11,12 @@ including where the camera reads short — is written down in each project’s f
 
 **Web versions with interactive demos and the full write-ups:** [depz.ai/developers/depth-cameras/example-projects](https://depz.ai/developers/depth-cameras/example-projects?utm_source=github&utm_medium=readme&utm_campaign=camera-sdk&utm_content=article)
 
-These examples are for SDK 0.9.10. The default branch `main` follows the current release; each release has its own
-branch (`v0.9.10`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
-`git clone --branch v0.9.10 https://github.com/depz-ai/depz-camera-examples.git`.
+These examples are for SDK 0.10.0. The default branch `main` follows the current release; each release has its own
+branch (`v0.10.0`, `v0.4.6`, ...) whose `requirements.txt` pins that version:
+`git clone --branch v0.10.0 https://github.com/depz-ai/depz-camera-examples.git`.
 
 **This SDK needs new camera firmware: a Varius 28 or newer, a Varius V 29 or newer, a Minima 6 or newer
-and a Clarity 5 or newer.** For the Minima this is new since SDK 0.9.9; an Odin needs nothing. A camera
+and a Clarity 5 or newer.** For the Minima this is new since SDK 0.9.10; an Odin needs nothing. A camera
 with an older firmware does not open (`legacy_camera`; [list_cameras.py](python/list_cameras.py) shows it) until it
 is updated, once: in DEPZ Camera Viewer or DEPZ Camera SLAM with **Update** (also in their Android apps, both 0.9.10 or newer),
 or without these programs by
@@ -77,7 +77,7 @@ to fit a standing person into a room-sized frame, and bone lengths are not
 something a tape measure can settle — so the example project could not keep the promise the
 rest of the series makes.
 
-## SDK examples (0.9.10): Python, C, C++, C#, Rust
+## SDK examples (0.10.0): Python, C, C++, C#, Rust
 
 Short programs, one task each, the same task in every language. Each one runs
 without a camera on the sample recording in [`data/`](data/) (one second of a
@@ -162,7 +162,7 @@ Example project 5 needs MediaPipe, which has to be installed separately — see
 [`.github/workflows/examples.yml`](.github/workflows/examples.yml) runs every
 example of Python, C, C++ and C# on the sample recording against one SDK version, on
 Linux, Windows and macOS (the C and C++ SLAM examples not on Windows), the Rust one on Linux, and builds the web page (macOS: preview;
-`gh workflow run examples.yml -f version=0.9.10`).
+`gh workflow run examples.yml -f version=0.10.0`).
 `ci/run_all.sh python | native PREFIX | csharp VERSION | rust PREFIX` does the same on your
 machine.
 

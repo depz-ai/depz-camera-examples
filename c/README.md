@@ -6,7 +6,7 @@ Download the native SDK for your platform from the SDK's GitHub release
 it; then, from the repository's root (it builds the C++ examples too):
 
 ```bash
-cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.9.10-linux-x86_64
+cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/depz-sdk-native-0.10.0-linux-x86_64
 cmake --build build
 ctest --test-dir build              # every example on the sample recording
 ./build/c/open_frames --camera      # the first usable camera
@@ -31,7 +31,7 @@ and `depz`); with pkg-config, `pkg-config --cflags --libs depz-depth`.
 same release. Unpack it over the SDK's, before `cmake`:
 
 ```bash
-tar -xzf depz-slam-native-0.9.10-linux-x86_64.tar.gz -C /path/to/depz-sdk-native-0.9.10-linux-x86_64 --strip-components 1
+tar -xzf depz-slam-native-0.10.0-linux-x86_64.tar.gz -C /path/to/depz-sdk-native-0.10.0-linux-x86_64 --strip-components 1
 ```
 
 Without it the other examples are built and `slam_walk` is not. On Windows it is not built either: the archive

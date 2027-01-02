@@ -17,7 +17,7 @@ cannot play sound. When the app stops the camera or leaves the screen, the camer
 
 You need a Mac with Xcode 16 or newer; the app runs on iOS 17 and iPadOS 17 or newer.
 
-1. Download `DepzCameraSdk-ios-0.9.10.zip` from the [SDK's release](https://github.com/depz-ai/depz-camera-sdk/releases/tag/v0.9.10),
+1. Download `DepzCameraSdk-ios-0.10.0.zip` from the [SDK's release](https://github.com/depz-ai/depz-camera-sdk/releases/tag/v0.10.0),
    unpack it, and put the folder `DepzCameraSdk` here, beside `DepthExample.xcodeproj`.
 2. Open `DepthExample.xcodeproj` in Xcode.
 3. For a real device choose your team under **Signing & Capabilities** and give the app an identifier of your own.
