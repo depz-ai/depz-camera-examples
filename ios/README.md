@@ -6,7 +6,7 @@ computed on the device.
 | Device | Camera | Sample recording |
 |---|---|---|
 | iPad with USB-C | yes: the camera's cable goes into the iPad | yes |
-| iPhone with USB-C | yes: a DEPZ Varius (firmware 28 or newer), a Varius V (29), a Minima (5) or a Clarity (5) | yes |
+| iPhone with USB-C | yes: a DEPZ Varius (firmware 28 or newer), a Varius V (29), a Minima (6) or a Clarity (5) | yes |
 | the simulator of Xcode | no | yes |
 
 An iPhone gives an app no USB video, so there the camera sends its pictures over USB MIDI 2.0 instead; the SDK asks it to. There is one size
@@ -17,7 +17,7 @@ cannot play sound. When the app stops the camera or leaves the screen, the camer
 
 You need a Mac with Xcode 16 or newer; the app runs on iOS 17 and iPadOS 17 or newer.
 
-1. Download `DepzCameraSdk-ios-0.9.9.zip` from the [SDK's release](https://github.com/depz-ai/depz-camera-sdk/releases/tag/v0.9.9),
+1. Download `DepzCameraSdk-ios-0.9.10.zip` from the [SDK's release](https://github.com/depz-ai/depz-camera-sdk/releases/tag/v0.9.10),
    unpack it, and put the folder `DepzCameraSdk` here, beside `DepthExample.xcodeproj`.
 2. Open `DepthExample.xcodeproj` in Xcode.
 3. For a real device choose your team under **Signing & Capabilities** and give the app an identifier of your own.

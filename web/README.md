@@ -25,7 +25,7 @@ from this computer (`localhost`). If your server sends a `Permissions-Policy` he
 
 | To open | Browser |
 |---|---|
-| a DEPZ stereo camera | Chrome, Edge and other browsers made from Chromium, and Firefox (depth on the processor), on Linux |
+| a DEPZ stereo camera | Chrome, Edge and other browsers made from Chromium, and Firefox, on Linux and Windows. Firefox on Linux gives one size: 768 x 432 per eye |
 | a recording | Chrome and Firefox on Linux, Chrome and Edge on Windows, Chrome on Android |
 
 No browser on a phone opens a camera; on an iPhone the page does not work at all.
